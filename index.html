@@ -737,116 +737,38 @@
     .btn-solicitar-producto { width: 100%; justify-content: center; }
 }
 
-        /* ==================== BANNER BLACK FRIDAY ==================== */
-        .bf-banner-wrapper {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-            margin: -6px 0 22px 0;
-            padding: 0 12px;
-        }
+        #nieve-container {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9998;
+}
 
-        .bf-banner-card {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px 14px;
-            background: linear-gradient(135deg, #0b0f19 0%, #071318 100%);
-            border: 1px solid rgba(0, 255, 239, 0.35);
-            border-radius: 16px;
-            padding: 9px 18px;
-            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(0, 255, 239, 0.12);
-        }
+.copo-nieve {
+  position: fixed;
+  top: -20px;
+  color: #ffffff;
+  user-select: none;
+  pointer-events: none;
+  animation-name: caerNieve;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
 
-        .bf-title {
-            font-size: 0.85rem;
-            font-weight: 900;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: #ffffff;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .bf-title span {
-            color: #00FFEF;
-            text-shadow: 0 0 10px rgba(0, 255, 239, 0.45);
-        }
-
-        .bf-countdown {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-family: 'Consolas', 'Courier New', monospace;
-            font-size: 0.88rem;
-            font-weight: 800;
-            color: #00FFEF;
-            background: rgba(4, 6, 11, 0.85);
-            border: 1px solid rgba(0, 255, 239, 0.22);
-            padding: 4px 11px;
-            border-radius: 10px;
-            letter-spacing: 0.5px;
-        }
-
-        .bf-clock-icon {
-            width: 14px;
-            height: 14px;
-            flex-shrink: 0;
-            stroke: #00FFEF;
-        }
-
-        @media (max-width: 768px) {
-            .bf-banner-card {
-                padding: 8px 14px;
-                gap: 6px 10px;
-            }
-            .bf-title {
-                font-size: 0.78rem;
-            }
-            .bf-countdown {
-                font-size: 0.8rem;
-                padding: 3px 9px;
-            }
-        }
-
-        .promo-card-gold {
-            background: radial-gradient(circle at center, #111827 0%, #060910 100%);
-            border: 1.5px solid #ffcc00;
-            border-radius: 24px;
-            padding: 35px 25px;
-            text-align: center;
-            max-width: 420px;
-            margin: 30px auto;
-            box-shadow: 0 0 30px rgba(255, 204, 0, 0.2), inset 0 0 20px rgba(255, 204, 0, 0.05);
-            font-family: inherit;
-            box-sizing: border-box;
-        }
-
-        .promo-logos {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 6px;
-            background: #080b13;
-            border: 1px solid #1f2937;
-            padding: 10px 12px;
-            border-radius: 16px;
-            margin-bottom: 25px;
-            flex-wrap: wrap;
-        }
-
-        .p-logo {
-            font-size: 0.6rem;
-            font-weight: 800;
-            padding: 4px 7px;
-            border-radius: 6px;
-            background: #111827;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
+@keyframes caerNieve {
+  0% {
+    transform: translate3d(0, -20px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(18px, 50vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(-12px, 105vh, 0) rotate(360deg);
+  }
+}
 
         /* ==================== MODAL DE TÉRMINOS Y CONDICIONES ==================== */
         .terms-modal-overlay {
@@ -1124,229 +1046,6 @@
             background: linear-gradient(135deg, #ffee55, #fbbf24);
         }
 
-        /* ==================== EFECTO BLACK FRIDAY (DESTELLOS) ==================== */
-#bf-particles-container {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100vw !important;
-    height: 100vh !important;
-    pointer-events: none !important;
-    z-index: 9999 !important;
-    overflow: hidden !important;
-}
-
-.bf-spark {
-    position: absolute;
-    top: -25px;
-    color: rgba(0, 255, 239, 0.75);
-    user-select: none;
-    z-index: 9999;
-    animation: bfSparkFall linear infinite;
-    text-shadow: 0 0 8px rgba(0, 255, 239, 0.55);
-}
-
-@keyframes bfSparkFall {
-    0% {
-        transform: translateY(-25px) translateX(0px) rotate(0deg);
-        opacity: 0.95;
-    }
-    100% {
-        transform: translateY(105vh) translateX(20px) rotate(180deg);
-        opacity: 0.1;
-    }
-}
-
-.logo-s-wrapper {
-    position: relative;
-    display: inline-block;
-    color: #ffffff !important;
-}
-
-.bf-badge-tag {
-    position: absolute;
-    top: -12px;
-    right: -28px;
-    background: #00FFEF;
-    color: #04060b;
-    font-size: 0.55rem;
-    font-weight: 900;
-    padding: 2px 5px;
-    border-radius: 5px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    pointer-events: none;
-    box-shadow: 0 0 10px rgba(0, 255, 239, 0.55);
-    z-index: 2;
-}
-
-        .nav-links a,
-        .logo-nav,
-        .btn-region,
-        .nav-bar *,
-        .service-card {
-            user-select: none;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-        }
-
-        .nav-links a,
-        .logo-nav,
-        .btn-region {
-            cursor: pointer !important;
-        }
-
-        .category-pills-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            padding: 5px 0 15px 0;
-            margin-bottom: 15px;
-        }
-        .pill-btn {
-            background: #0b0f19;
-            border: 1px solid #1f2937;
-            color: #9ca3af;
-            padding: 9px 16px;
-            border-radius: 30px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            white-space: nowrap;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-            user-select: none;
-        }
-        .pill-btn:hover {
-            border-color: #00FFEF;
-            color: #ffffff;
-            background: #0e1320;
-        }
-        .pill-btn.active {
-            background: #0e1320;
-            border: 1.5px solid #00FFEF;
-            color: #00FFEF;
-            box-shadow: 0 0 12px rgba(0, 255, 239, 0.25);
-        }
-        .pill-icon {
-            font-size: 0.95rem;
-        }
-
-        @media (max-width: 768px) {
-            .category-pills-bar {
-                gap: 8px;
-                padding: 0 0 12px 0;
-                margin-bottom: 10px;
-            }
-            .pill-btn {
-                padding: 6px 12px;
-                font-size: 0.75rem;
-                gap: 5px;
-            }
-            .pill-icon {
-                font-size: 0.85rem;
-            }
-        }
-
-        header.main-header {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: rgba(11, 15, 25, 0.85);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(0, 255, 239, 0.08);
-            box-shadow: 0 10px 30px rgba(0, 255, 239, 0.05);
-        }
-
-        .top-subbar-mobile { display: none; justify-content: space-between; align-items: center; padding: 8px 16px; background: #070a12; border-bottom: 1px solid #151c2c; font-size: 0.78rem; color: #9ca3af; }
-        nav.nav-bar { display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; }
-
-        .logo-nav { font-weight: 900; font-size: 1.6rem; letter-spacing: 1px; color: #fff; display: flex; align-items: center; text-transform: uppercase; cursor: pointer; text-shadow: 0 0 10px rgba(0, 255, 239, 0.4); }
-        .logo-nav span { color: #00FFEF; }
-		
-		/* ==================== ETIQUETA COLGANTE BLACK FRIDAY EN LOGO ==================== */
-.logo-nav {
-    position: relative;
-}
-
-.bf-hang-tag {
-    position: absolute;
-    top: 100%;
-    left: 18px;
-    margin-top: 2px;
-    transform-origin: top center;
-    transform: rotate(-8deg);
-    animation: bfTagSwing 3.4s ease-in-out infinite;
-    pointer-events: none;
-    z-index: 20;
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-/* Cordón de la etiqueta */
-.bf-hang-string {
-    width: 1.5px;
-    height: 11px;
-    background: linear-gradient(to bottom, #9ca3af, #00FFEF);
-    display: block;
-}
-
-/* Cuerpo de la etiqueta */
-.bf-hang-body {
-    position: relative;
-    background: linear-gradient(145deg, #0d1322 0%, #060911 100%);
-    border: 1px solid #00FFEF;
-    color: #ffffff;
-    font-size: 0.56rem;
-    font-weight: 900;
-    letter-spacing: 0.7px;
-    text-transform: uppercase;
-    padding: 3px 8px 3px 13px;
-    border-radius: 4px 10px 10px 4px;
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.65), 0 0 10px rgba(0, 255, 239, 0.25);
-    white-space: nowrap;
-}
-
-/* Perforación tipo etiqueta de tienda */
-.bf-hang-body::before {
-    content: "";
-    position: absolute;
-    left: 4px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 4.5px;
-    height: 4.5px;
-    border-radius: 50%;
-    background: #04060b;
-    border: 1px solid #00FFEF;
-}
-
-.bf-hang-body span {
-    color: #00FFEF;
-}
-
-@keyframes bfTagSwing {
-    0%, 100% { transform: rotate(-7deg); }
-    50% { transform: rotate(-11deg); }
-}
-
-@media (max-width: 768px) {
-    .bf-hang-tag {
-        left: 12px;
-    }
-    .bf-hang-string {
-        height: 8px;
-    }
-    .bf-hang-body {
-        font-size: 0.5rem;
-        padding: 2px 6px 2px 11px;
-    }
-}
 
         .nav-links { display: flex; gap: 22px; align-items: center; list-style: none; font-size: 0.9rem; }
         .nav-links a { color: #d1d5db; text-decoration: none; transition: color 0.2s; cursor: pointer; display: flex; align-items: center; gap: 4px; font-weight: 500; white-space: nowrap; }
@@ -1724,17 +1423,23 @@
         <nav class="nav-bar">
             <button class="mobile-menu-btn" onclick="toggleDrawer()">☰</button>
 			
-					<!-- ==================== EFECTO DE BLACK F ==================== -->
-<div id="bf-particles-container"></div>
+					<!-- ==================== EFECTO NIEVE ==================== -->
+<div id="nieve-container" aria-hidden="true"></div>
 
-			<!-- Logo STREAMIX con etiqueta colgante Black Friday -->
-<div class="logo-nav" onclick="mostrarVista('servicios')">
-    <span class="logo-s-wrapper">S</span>TREAM<span>IX</span>
-    <span class="bf-hang-tag">
-        <span class="bf-hang-string"></span>
-        <span class="bf-hang-body">BLACK <span>FRIDAY</span></span>
-    </span>
-</div>
+			<!-- En el logo de STREAMIX -->
+<a href="#inicio" class="streamix-logo">
+  <span class="s-navidad">
+    S
+    <svg class="gorro-navidad" viewBox="0 0 64 48" aria-hidden="true">
+      <!-- Gorro rojo -->
+      <path d="M10 36 C14 14, 34 6, 52 18 L44 36 Z" fill="#e11d48" />
+      <!-- Borde blanco -->
+      <rect x="7" y="34" width="44" height="8" rx="4" fill="#ffffff" />
+      <!-- Pompón blanco -->
+      <circle cx="54" cy="18" r="6" fill="#ffffff" />
+    </svg>
+  </span>TREAMIX
+</a>
 
             <!-- Menú Principal Desktop -->
             <ul class="nav-links">
@@ -1836,20 +1541,6 @@
     <div id="estado-tienda-container" class="badge-estado-tienda cerrado">
         <span class="punto-estado"></span>
         <span id="texto-estado-tienda">Verificando horario...</span>
-    </div>
-</div>
-
-<!-- ==================== BANNER BLACK FRIDAY (7 DÍAS) ==================== -->
-<div class="bf-banner-wrapper">
-    <div class="bf-banner-card">
-        <div class="bf-title">⚡ <span>BLACK FRIDAY</span></div>
-        <div class="bf-countdown" id="bf-countdown-clock">
-            <svg class="bf-clock-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-            </svg>
-            <span id="bf-timer-text">7D 00H 00M 00S</span>
-        </div>
     </div>
 </div>
 
@@ -4886,6 +4577,41 @@ function consultarCodigoConAcceso() {
     if (!juego) return;
     abrirProducto(juego.titulo, juego.consolas, juego.imagen);
 }
+
+function iniciarNieveNavidad() {
+  const contenedor = document.getElementById('nieve-container');
+  if (!contenedor || document.getElementById('nieve-inicializada')) return;
+
+  const marca = document.createElement('span');
+  marca.id = 'nieve-inicializada';
+  marca.style.display = 'none';
+  contenedor.appendChild(marca);
+
+  const cantidadCopos = 35; // Ligero para no cargar el navegador
+  const simbolos = ['❄', '✦', '•'];
+
+  for (let i = 0; i < cantidadCopos; i++) {
+    const copo = document.createElement('span');
+    copo.className = 'copo-nieve';
+    copo.textContent = simbolos[i % simbolos.length];
+
+    const tamano = (Math.random() * 10 + 10).toFixed(1); // 10px a 20px
+    const inicioX = (Math.random() * 100).toFixed(2);
+    const duracion = (Math.random() * 6 + 6).toFixed(2); // 6s a 12s
+    const retraso = (Math.random() * 6).toFixed(2);
+    const opacidad = (Math.random() * 0.55 + 0.35).toFixed(2);
+
+    copo.style.left = `${inicioX}vw`;
+    copo.style.fontSize = `${tamano}px`;
+    copo.style.opacity = opacidad;
+    copo.style.animationDuration = `${duracion}s`;
+    copo.style.animationDelay = `-${retraso}s`;
+
+    contenedor.appendChild(copo);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', iniciarNieveNavidad);
 
 function mostrarVista(vista, actualizarUrl = true) {
     const vistas = [
