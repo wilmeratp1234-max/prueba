@@ -125,6 +125,22 @@
     display: block !important;
 }
 
+/* Asegura que el gorro nunca se haga gigante */
+.streamix-logo .gorro-navidad,
+.s-navidad .gorro-navidad,
+svg.gorro-navidad {
+  position: absolute !important;
+  top: -12px !important;
+  left: -5px !important;
+  width: 24px !important;
+  height: 18px !important;
+  max-width: 24px !important;
+  max-height: 18px !important;
+  transform: rotate(-14deg) !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
 /* ==================== CATÁLOGO Y FICHA DETALLADA DE VIDEOJUEGOS ==================== */
 .vj-kicker {
     font-size: 0.72rem;
