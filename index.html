@@ -738,116 +738,164 @@
             .btn-solicitar-producto { width: 100%; justify-content: center; }
         }
 
-        /* ==================== BANNER ESPECIAL NAVIDAD ==================== */
-        .xmas-banner-wrapper {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-            margin: -6px 0 22px 0;
-            padding: 0 12px;
-        }
+        /* ==================== GORRO DE NAVIDAD EN EL LOGO ==================== */
+.logo-s-wrapper {
+    position: relative;
+    display: inline-block;
+    color: #ffffff !important; /* Mantiene la 'S' blanca */
+}
 
-        .xmas-banner-card {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px 14px;
-            background: linear-gradient(135deg, #1b0910 0%, #0b0f19 50%, #071913 100%);
-            border: 1px solid rgba(239, 68, 68, 0.5);
-            border-radius: 16px;
-            padding: 9px 18px;
-            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45), 0 0 18px rgba(239, 68, 68, 0.16);
-        }
+.santa-hat-svg {
+    position: absolute;
+    top: -13px;      /* Ajusta la altura sobre la S */
+    left: -9px;      /* Ajusta la posición horizontal */
+    width: 27px;     /* Tamaño del gorro */
+    height: auto;
+    transform: rotate(-18deg); /* Inclinación natural hacia la izquierda */
+    pointer-events: none;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+    z-index: 2;
+}
 
-        .xmas-title {
-            font-size: 0.85rem;
-            font-weight: 900;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: #ffffff;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
+    /* Colores oficiales de cada plataforma */
+    .p-logo.netflix {
+        color: #e50914;
+        border: 1px solid rgba(229, 9, 20, 0.4);
+        box-shadow: 0 0 6px rgba(229, 9, 20, 0.2);
+    }
+    .p-logo.disney {
+        color: #113ccf;
+        border: 1px solid rgba(17, 60, 207, 0.4);
+        box-shadow: 0 0 6px rgba(17, 60, 207, 0.2);
+    }
+    .p-logo.max {
+        color: #9146ff;
+        border: 1px solid rgba(145, 70, 255, 0.4);
+        box-shadow: 0 0 6px rgba(145, 70, 255, 0.2);
+    }
+    .p-logo.prime {
+        color: #00a8e1;
+        border: 1px solid rgba(0, 168, 225, 0.4);
+        box-shadow: 0 0 6px rgba(0, 168, 225, 0.2);
+    }
+    .p-logo.tv {
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: 0 0 6px rgba(255, 255, 255, 0.2);
+    }
 
-        .xmas-title span {
-            color: #ef4444;
-            text-shadow: 0 0 10px rgba(239, 68, 68, 0.45);
-        }
+    .promo-badge {
+        background: rgba(255, 204, 0, 0.1);
+        border: 1px solid rgba(255, 204, 0, 0.35);
+        color: #ffcc00;
+        font-size: 0.7rem;
+        font-weight: 700;
+        padding: 6px 16px;
+        border-radius: 20px;
+        display: inline-block;
+        margin-bottom: 20px;
+        letter-spacing: 1.5px;
+    }
 
-        .xmas-countdown {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-family: 'Consolas', 'Courier New', monospace;
-            font-size: 0.88rem;
-            font-weight: 800;
-            color: #34d399;
-            background: rgba(4, 6, 11, 0.85);
-            border: 1px solid rgba(52, 211, 153, 0.3);
-            padding: 4px 11px;
-            border-radius: 10px;
-            letter-spacing: 0.5px;
-        }
+    .promo-title {
+        font-size: 2.2rem;
+        font-weight: 900;
+        font-style: italic;
+        line-height: 1.1;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
 
-        .xmas-clock-icon {
-            width: 14px;
-            height: 14px;
-            flex-shrink: 0;
-            stroke: #34d399;
-        }
+    .title-white {
+        color: #ffffff;
+        display: block;
+    }
 
-        @media (max-width: 768px) {
-            .xmas-banner-card {
-                padding: 8px 14px;
-                gap: 6px 10px;
-            }
-            .xmas-title {
-                font-size: 0.78rem;
-            }
-            .xmas-countdown {
-                font-size: 0.8rem;
-                padding: 3px 9px;
-            }
-        }
+    .title-gold {
+        color: #ffcc00;
+        display: block;
+        margin-top: 4px;
+    }
 
-        .promo-card-gold {
-            background: radial-gradient(circle at center, #111827 0%, #060910 100%);
-            border: 1.5px solid #ffcc00;
-            border-radius: 24px;
-            padding: 35px 25px;
-            text-align: center;
-            max-width: 420px;
-            margin: 30px auto;
-            box-shadow: 0 0 30px rgba(255, 204, 0, 0.2), inset 0 0 20px rgba(255, 204, 0, 0.05);
-            font-family: inherit;
-            box-sizing: border-box;
-        }
+    .promo-discount-box {
+        background: #0b0f19;
+        border: 1px solid #ffcc00;
+        border-radius: 40px;
+        padding: 12px 20px;
+        margin-bottom: 25px;
+        box-shadow: 0 0 15px rgba(255, 204, 0, 0.15);
+    }
 
-        .promo-logos {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 6px;
-            background: #080b13;
-            border: 1px solid #1f2937;
-            padding: 10px 12px;
-            border-radius: 16px;
-            margin-bottom: 25px;
-            flex-wrap: wrap;
-        }
+    .disc-text {
+        color: #e5e7eb;
+        font-size: 0.95rem;
+        font-style: italic;
+    }
 
-        .p-logo {
-            font-size: 0.6rem;
-            font-weight: 800;
-            padding: 4px 7px;
-            border-radius: 6px;
-            background: #111827;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
+    .disc-highlight {
+        color: #ffcc00;
+        font-size: 0.95rem;
+        font-weight: 800;
+        font-style: italic;
+    }
+
+    .promo-btn {
+        background: linear-gradient(135deg, #ffdd33, #f59e0b);
+        color: #0b0f19;
+        border: none;
+        width: 100%;
+        padding: 15px 20px;
+        border-radius: 14px;
+        font-size: 0.9rem;
+        font-weight: 800;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 20px rgba(255, 204, 0, 0.4);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        box-sizing: border-box;
+    }
+
+    .promo-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 25px rgba(255, 204, 0, 0.6);
+        background: linear-gradient(135deg, #ffee55, #fbbf24);
+    }
+	
+	/* Estilos para asegurar que la nieve cubra toda la pantalla sin bloquear clics */
+    #snow-container {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        pointer-events: none !important;
+        z-index: 9999 !important;
+        overflow: hidden !important;
+    }
+
+    .snowflake {
+        position: absolute;
+        top: -30px;
+        color: rgba(255, 255, 255, 0.7);
+        user-select: none;
+        z-index: 9999;
+        animation: globalFall linear infinite;
+        text-shadow: 0 0 6px rgba(0, 255, 239, 0.5);
+    }
+
+    @keyframes globalFall {
+        0% {
+            transform: translateY(-30px) translateX(0px);
+            opacity: 1;
         }
+        100% {
+            transform: translateY(105vh) translateX(25px);
+            opacity: 0.1;
+        }
+    }
 
         /* ==================== MODAL DE TÉRMINOS Y CONDICIONES ==================== */
         .terms-modal-overlay {
@@ -1123,212 +1171,6 @@
             transform: translateY(-2px);
             box-shadow: 0 6px 25px rgba(255, 204, 0, 0.6);
             background: linear-gradient(135deg, #ffee55, #fbbf24);
-        }
-
-        /* ==================== EFECTO NAVIDEÑO (COPOS DE NIEVE) ==================== */
-        #xmas-particles-container {
-            position: fixed !important;
-            top: 0 !important;
-            left: 0 !important;
-            width: 100vw !important;
-            height: 100vh !important;
-            pointer-events: none !important;
-            z-index: 9999 !important;
-            overflow: hidden !important;
-        }
-
-        .xmas-snowflake {
-            position: absolute;
-            top: -25px;
-            color: rgba(255, 255, 255, 0.85);
-            user-select: none;
-            z-index: 9999;
-            animation: xmasSnowFall linear infinite;
-            text-shadow: 0 0 8px rgba(0, 255, 239, 0.45);
-        }
-
-        @keyframes xmasSnowFall {
-            0% {
-                transform: translateY(-25px) translateX(0px) rotate(0deg);
-                opacity: 0.95;
-            }
-            50% {
-                transform: translateY(50vh) translateX(15px) rotate(180deg);
-            }
-            100% {
-                transform: translateY(105vh) translateX(-15px) rotate(360deg);
-                opacity: 0.15;
-            }
-        }
-
-        .logo-s-wrapper {
-            position: relative;
-            display: inline-block;
-            color: #ffffff !important;
-        }
-
-        .nav-links a,
-        .logo-nav,
-        .btn-region,
-        .nav-bar *,
-        .service-card {
-            user-select: none;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-        }
-
-        .nav-links a,
-        .logo-nav,
-        .btn-region {
-            cursor: pointer !important;
-        }
-
-        .category-pills-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            padding: 5px 0 15px 0;
-            margin-bottom: 15px;
-        }
-        .pill-btn {
-            background: #0b0f19;
-            border: 1px solid #1f2937;
-            color: #9ca3af;
-            padding: 9px 16px;
-            border-radius: 30px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            white-space: nowrap;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-            user-select: none;
-        }
-        .pill-btn:hover {
-            border-color: #00FFEF;
-            color: #ffffff;
-            background: #0e1320;
-        }
-        .pill-btn.active {
-            background: #0e1320;
-            border: 1.5px solid #00FFEF;
-            color: #00FFEF;
-            box-shadow: 0 0 12px rgba(0, 255, 239, 0.25);
-        }
-        .pill-icon {
-            font-size: 0.95rem;
-        }
-
-        @media (max-width: 768px) {
-            .category-pills-bar {
-                gap: 8px;
-                padding: 0 0 12px 0;
-                margin-bottom: 10px;
-            }
-            .pill-btn {
-                padding: 6px 12px;
-                font-size: 0.75rem;
-                gap: 5px;
-            }
-            .pill-icon {
-                font-size: 0.85rem;
-            }
-        }
-
-        header.main-header {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: rgba(11, 15, 25, 0.85);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(0, 255, 239, 0.08);
-            box-shadow: 0 10px 30px rgba(0, 255, 239, 0.05);
-        }
-
-        .top-subbar-mobile { display: none; justify-content: space-between; align-items: center; padding: 8px 16px; background: #070a12; border-bottom: 1px solid #151c2c; font-size: 0.78rem; color: #9ca3af; }
-        nav.nav-bar { display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; }
-
-        .logo-nav { font-weight: 900; font-size: 1.6rem; letter-spacing: 1px; color: #fff; display: flex; align-items: center; text-transform: uppercase; cursor: pointer; text-shadow: 0 0 10px rgba(0, 255, 239, 0.4); position: relative; }
-        .logo-nav span { color: #00FFEF; }
-		
-		/* ==================== ETIQUETA COLGANTE NAVIDAD EN LOGO ==================== */
-        .xmas-hang-tag {
-            position: absolute;
-            top: 100%;
-            left: 18px;
-            margin-top: 2px;
-            transform-origin: top center;
-            transform: rotate(-8deg);
-            animation: xmasTagSwing 3.4s ease-in-out infinite;
-            pointer-events: none;
-            z-index: 20;
-            display: inline-flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        /* Cordón de la etiqueta */
-        .xmas-hang-string {
-            width: 1.5px;
-            height: 11px;
-            background: linear-gradient(to bottom, #9ca3af, #ef4444);
-            display: block;
-        }
-
-        /* Cuerpo de la etiqueta */
-        .xmas-hang-body {
-            position: relative;
-            background: linear-gradient(145deg, #270b12 0%, #091811 100%);
-            border: 1px solid #ef4444;
-            color: #ffffff;
-            font-size: 0.56rem;
-            font-weight: 900;
-            letter-spacing: 0.7px;
-            text-transform: uppercase;
-            padding: 3px 8px 3px 13px;
-            border-radius: 4px 10px 10px 4px;
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.65), 0 0 10px rgba(239, 68, 68, 0.35);
-            white-space: nowrap;
-        }
-
-        /* Perforación tipo etiqueta de regalo */
-        .xmas-hang-body::before {
-            content: "";
-            position: absolute;
-            left: 4px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 4.5px;
-            height: 4.5px;
-            border-radius: 50%;
-            background: #04060b;
-            border: 1px solid #34d399;
-        }
-
-        .xmas-hang-body span {
-            color: #34d399;
-        }
-
-        @keyframes xmasTagSwing {
-            0%, 100% { transform: rotate(-7deg); }
-            50% { transform: rotate(-11deg); }
-        }
-
-        @media (max-width: 768px) {
-            .xmas-hang-tag {
-                left: 12px;
-            }
-            .xmas-hang-string {
-                height: 8px;
-            }
-            .xmas-hang-body {
-                font-size: 0.5rem;
-                padding: 2px 6px 2px 11px;
-            }
         }
 
         .nav-links { display: flex; gap: 22px; align-items: center; list-style: none; font-size: 0.9rem; }
@@ -1707,17 +1549,26 @@
         <nav class="nav-bar">
             <button class="mobile-menu-btn" onclick="toggleDrawer()">☰</button>
 			
-            <!-- ==================== EFECTO DE NIEVE NAVIDEÑA ==================== -->
-            <div id="xmas-particles-container"></div>
+            <!-- ==================== EFECTO DE NIEVE GLOBAL ==================== -->
+<div id="snow-container"></div>
 
-            <!-- Logo STREAMIX con etiqueta colgante Navidad -->
-            <div class="logo-nav" onclick="mostrarVista('servicios')">
-                <span class="logo-s-wrapper">S</span>TREAM<span>IX</span>
-                <span class="xmas-hang-tag">
-                    <span class="xmas-hang-string"></span>
-                    <span class="xmas-hang-body">🎄 FELIZ <span>NAVIDAD</span></span>
-                </span>
-            </div>
+			<!-- Logo STREAMIX con Gorro de Navidad -->
+<div class="logo-nav" onclick="mostrarVista('servicios')">
+    <span class="logo-s-wrapper">
+        S
+        <!-- SVG Gorro de Navidad -->
+        <svg class="santa-hat-svg" viewBox="0 0 64 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Cuerpo rojo del gorro -->
+            <path d="M12 36C12 20 24 8 40 8C48 8 54 13 56 18C52 16 46 17 43 21C41 25 43 32 45 36H12Z" fill="#E61919"/>
+            <!-- Sombra sutil del gorro -->
+            <path d="M36 8C45 8 53 13 56 18C52 16 46 17 43 21C42 23 42 26 43 29C39 22 36 14 36 8Z" fill="#B81010"/>
+            <!-- Pompón blanco -->
+            <circle cx="56" cy="19" r="6.5" fill="#FFFFFF"/>
+            <!-- Borde de felpa blanco -->
+            <rect x="8" y="33" width="40" height="10" rx="5" fill="#FFFFFF"/>
+        </svg>
+    </span>TREA<span>MIX</span>
+</div>
 
             <!-- Menú Principal Desktop -->
             <ul class="nav-links">
@@ -1828,20 +1679,6 @@
             <div id="estado-tienda-container" class="badge-estado-tienda cerrado">
                 <span class="punto-estado"></span>
                 <span id="texto-estado-tienda">Verificando horario...</span>
-            </div>
-        </div>
-
-        <!-- ==================== BANNER ESPECIAL NAVIDAD ==================== -->
-        <div class="xmas-banner-wrapper">
-            <div class="xmas-banner-card">
-                <div class="xmas-title">🎅 OFERTAS DE <span>NAVIDAD</span></div>
-                <div class="xmas-countdown" id="xmas-countdown-clock">
-                    <svg class="xmas-clock-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <polyline points="12 6 12 12 16 14"></polyline>
-                    </svg>
-                    <span id="xmas-timer-text">00D 00H 00M 00S</span>
-                </div>
             </div>
         </div>
 
