@@ -4877,6 +4877,41 @@ function mostrarVista(vista, actualizarUrl = true) {
                 actualizarModalidadVideojuego();
             }
         }
+		
+		function iniciarNieveNavidad() {
+  const contenedor = document.getElementById('nieve-container');
+  if (!contenedor || document.getElementById('nieve-inicializada')) return;
+
+  const marca = document.createElement('span');
+  marca.id = 'nieve-inicializada';
+  marca.style.display = 'none';
+  contenedor.appendChild(marca);
+
+  const cantidadCopos = 35; // Ligero para no cargar el navegador
+  const simbolos = ['❄', '✦', '•'];
+
+  for (let i = 0; i < cantidadCopos; i++) {
+    const copo = document.createElement('span');
+    copo.className = 'copo-nieve';
+    copo.textContent = simbolos[i % simbolos.length];
+
+    const tamano = (Math.random() * 10 + 10).toFixed(1); // 10px a 20px
+    const inicioX = (Math.random() * 100).toFixed(2);
+    const duracion = (Math.random() * 6 + 6).toFixed(2); // 6s a 12s
+    const retraso = (Math.random() * 6).toFixed(2);
+    const opacidad = (Math.random() * 0.55 + 0.35).toFixed(2);
+
+    copo.style.left = `${inicioX}vw`;
+    copo.style.fontSize = `${tamano}px`;
+    copo.style.opacity = opacidad;
+    copo.style.animationDuration = `${duracion}s`;
+    copo.style.animationDelay = `-${retraso}s`;
+
+    contenedor.appendChild(copo);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', iniciarNieveNavidad);
 
         function comprarVideojuegoDirecto() {
             if (!videojuegoActual) return;
