@@ -7,18 +7,17 @@
     <link rel="icon" type="image/png" href="./favicon.png?v=2">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+       * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
 
-        /* ==================== FONDO Y LUZ AMBIENTAL TURQUESA + NAVIDAD ==================== */
+        /* ==================== FONDO Y LUZ AMBIENTAL TURQUESA ==================== */
         body {
             background-color: #04060b;
             color: #ffffff;
             padding: 0;
             overflow-x: hidden;
             position: relative;
-            background-image: 
-                radial-gradient(circle at 20% -15%, rgba(220, 38, 38, 0.12) 0%, transparent 45%),
-                radial-gradient(circle at 80% -15%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
-                radial-gradient(circle at 50% -20%, rgba(0, 255, 239, 0.14) 0%, transparent 60%);
+            background-image: radial-gradient(circle at 50% -20%, rgba(0, 255, 239, 0.15) 0%, transparent 60%);
             background-repeat: no-repeat;
             background-attachment: fixed;
         }
@@ -81,821 +80,773 @@
         }
 		
 		.package-price-badge {
-            background: #0e1320;
-            border: 1px solid #1f2937;
-            border-radius: 10px;
-            padding: 8px 10px;
-            text-align: center;
+    background: #0e1320;
+    border: 1px solid #1f2937;
+    border-radius: 10px;
+    padding: 8px 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.package-price-old {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #9ca3af;
+    text-decoration: line-through;
+    line-height: 1.1;
+}
+
+.package-price-current {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+.package-card.active .package-price-badge {
+    background: #0e1320;
+    border-color: #00FFEF;
+}
+
+.package-card.active .package-price-current {
+    color: #00FFEF;
+}
+
+/* Asegurar visibilidad de la vista de detalle de videojuego */
+.view-section {
+    display: none;
+}
+.view-section.active {
+    display: block !important;
+}
+
+/* ==================== CATÁLOGO Y FICHA DETALLADA DE VIDEOJUEGOS ==================== */
+.vj-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #00FFEF;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+}
+
+.vj-cat-title {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.vj-cat-sub {
+    color: #9ca3af;
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+}
+
+.vj-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.vj-card {
+    background: #0b0f19;
+    border: 1px solid #1f2937;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+}
+
+.vj-card:hover {
+    transform: translateY(-4px);
+    border-color: #00FFEF;
+    box-shadow: 0 10px 28px rgba(0, 255, 239, 0.18);
+}
+
+.vj-card-cover {
+    position: relative;
+    width: 100%;
+    height: 175px;
+    background: #111827;
+    overflow: hidden;
+}
+
+.vj-card-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.vj-card:hover .vj-card-cover img {
+    transform: scale(1.05);
+}
+
+.vj-console-pill {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(4, 6, 11, 0.85);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    font-size: 0.62rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.vj-card-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
+}
+
+.vj-type-tag {
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: #00FFEF;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.vj-card-title {
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-transform: uppercase;
+    line-height: 1.25;
+    margin-bottom: 8px;
+}
+
+.vj-card-desc {
+    font-size: 0.78rem;
+    color: #9ca3af;
+    line-height: 1.45;
+    margin-bottom: 18px;
+}
+
+.vj-price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid #151c2c;
+    margin-bottom: 14px;
+}
+
+.vj-price-from {
+    font-size: 1rem;
+    font-weight: 900;
+    color: #ffffff;
+}
+
+.vj-price-hint {
+    font-size: 0.72rem;
+    color: #9ca3af;
+    text-align: right;
+}
+
+.btn-vj-ver {
+    width: 100%;
+    background: #131b2e;
+    border: 1px solid #1f2937;
+    color: #ffffff;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.vj-card:hover .btn-vj-ver {
+    background: #00FFEF;
+    color: #04060b;
+    border-color: #00FFEF;
+}
+
+/* ==================== VISTA DETALLE DE VIDEOJUEGO ==================== */
+.vj-detail-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 26px;
+    margin-bottom: 24px;
+}
+
+.vj-detail-left {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.vj-detail-cover-box {
+    position: relative;
+    background: #0b0f19;
+    border: 1px solid #1f2937;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 330px;
+}
+
+.vj-detail-cover-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.vj-badges-3col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.vj-mini-badge {
+    background: #0b0f19;
+    border: 1px solid #1f2937;
+    border-radius: 14px;
+    padding: 14px 10px;
+    text-align: center;
+}
+
+.vj-mini-badge-title {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.vj-mini-badge-sub {
+    font-size: 0.68rem;
+    color: #9ca3af;
+    line-height: 1.3;
+}
+
+.vj-detail-right {
+    background: #0b0f19;
+    border: 1px solid #1f2937;
+    border-radius: 20px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.vj-detail-title {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-transform: uppercase;
+    line-height: 1.15;
+    margin: 6px 0 12px 0;
+}
+
+.vj-console-inline {
+    display: inline-block;
+    background: #131b2e;
+    border: 1px solid #2b3548;
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.vj-trust-line {
+    font-size: 0.78rem;
+    color: #9ca3af;
+    margin-bottom: 14px;
+}
+
+.vj-trust-line span {
+    color: #00FFEF;
+    margin-right: 6px;
+}
+
+.vj-detail-desc {
+    font-size: 0.86rem;
+    color: #d1d5db;
+    line-height: 1.5;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #151c2c;
+    margin-bottom: 18px;
+}
+
+.vj-price-big-label {
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 4px;
+}
+
+.vj-price-big-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.vj-price-big-val {
+    font-size: 2.1rem;
+    font-weight: 900;
+    color: #ffffff;
+}
+
+.vj-price-big-mod {
+    font-size: 0.78rem;
+    color: #9ca3af;
+}
+
+.vj-select-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.vj-modalidad-select {
+    width: 100%;
+    background: #070a12;
+    border: 1px solid #1f2937;
+    border-radius: 12px;
+    padding: 13px 16px;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    outline: none;
+    margin-bottom: 16px;
+    cursor: pointer;
+}
+
+.vj-modalidad-select:focus {
+    border-color: #00FFEF;
+}
+
+.vj-actions-row {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+    margin-bottom: 16px;
+}
+
+.btn-vj-buy-now {
+    background: #00FFEF;
+    color: #04060b;
+    border: none;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-weight: 900;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 15px rgba(0, 255, 239, 0.3);
+}
+
+.btn-vj-buy-now:hover {
+    background: #00e6d6;
+    transform: translateY(-1px);
+}
+
+.btn-vj-keep-shopping {
+    background: #131b2e;
+    border: 1px solid #1f2937;
+    color: #ffffff;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-vj-keep-shopping:hover {
+    border-color: #00FFEF;
+    color: #00FFEF;
+}
+
+.vj-verify-note {
+    background: #070a12;
+    border: 1px solid #1f2937;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.76rem;
+    color: #9ca3af;
+    line-height: 1.4;
+}
+
+.vj-bottom-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.vj-info-card {
+    background: #0b0f19;
+    border: 1px solid #1f2937;
+    border-radius: 18px;
+    padding: 22px 24px;
+}
+
+.vj-info-card h4 {
+    font-size: 0.95rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vj-info-card p {
+    font-size: 0.82rem;
+    color: #9ca3af;
+    line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+    .vj-detail-layout,
+    .vj-bottom-info-grid {
+        grid-template-columns: 1fr;
+    }
+    .vj-detail-cover-box {
+        height: 230px;
+    }
+    .vj-actions-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==================== NUEVO DISEÑO SECCIÓN RECARGAS ==================== */
+.recargas-hero-wrapper {
+    max-width: 960px;
+    margin: 10px auto 30px auto;
+}
+
+.recargas-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #00FFEF;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+}
+
+.recargas-main-title {
+    font-size: 2.3rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-transform: uppercase;
+    line-height: 1.15;
+    margin-bottom: 8px;
+}
+
+.recargas-main-title span {
+    color: #00FFEF;
+    text-shadow: 0 0 12px rgba(0, 255, 239, 0.35);
+}
+
+.recargas-subtitle {
+    color: #9ca3af;
+    font-size: 0.92rem;
+    margin-bottom: 24px;
+}
+
+.recargas-search-label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.recargas-search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #0b0f19;
+    border: 1.5px solid #1f2937;
+    border-radius: 14px;
+    padding: 14px 18px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.recargas-search-box:focus-within {
+    border-color: #00FFEF;
+    box-shadow: 0 0 15px rgba(0, 255, 239, 0.2);
+}
+
+.recargas-search-box svg {
+    width: 18px;
+    height: 18px;
+    fill: #00FFEF;
+    flex-shrink: 0;
+}
+
+.recargas-search-box input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: 0.95rem;
+    width: 100%;
+}
+
+.recargas-search-hint {
+    font-size: 0.75rem;
+    color: #6b7280;
+    margin-top: 8px;
+    margin-bottom: 28px;
+}
+
+/* Grid de 3 Categorías (Videojuegos, Gift Cards, Recargas) */
+.recargas-cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.recarga-cat-card {
+    background: linear-gradient(145deg, #0e1424 0%, #090d18 100%);
+    border: 1px solid #1f2937;
+    border-radius: 18px;
+    padding: 28px 18px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.recarga-cat-card:hover,
+.recarga-cat-card.active {
+    border-color: #00FFEF;
+    background: linear-gradient(145deg, #101b2e 0%, #0b1120 100%);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 255, 239, 0.18);
+}
+
+.recarga-cat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(0, 255, 239, 0.08);
+    border: 1px solid rgba(0, 255, 239, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 4px;
+}
+
+.recarga-cat-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.recarga-cat-sub {
+    font-size: 0.78rem;
+    color: #9ca3af;
+}
+
+/* Banner Inferior "Solicitar un producto" */
+.recargas-request-banner {
+    background: linear-gradient(135deg, #0b1324 0%, #0a1c26 50%, #0b0f19 100%);
+    border: 1px solid rgba(0, 255, 239, 0.3);
+    border-radius: 18px;
+    padding: 24px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.recargas-request-text h3 {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.recargas-request-text p {
+    font-size: 0.85rem;
+    color: #9ca3af;
+}
+
+.btn-solicitar-producto {
+    background: #00FFEF;
+    color: #04060b;
+    padding: 13px 22px;
+    border-radius: 12px;
+    font-weight: 900;
+    font-size: 0.85rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(0, 255, 239, 0.3);
+    white-space: nowrap;
+}
+
+.btn-solicitar-producto:hover {
+    background: #00e6d6;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 255, 239, 0.5);
+}
+
+@media (max-width: 768px) {
+    .recargas-main-title { font-size: 1.65rem; }
+    .recargas-cat-grid { grid-template-columns: 1fr; gap: 12px; }
+    .recarga-cat-card { flex-direction: row; text-align: left; padding: 16px; justify-content: flex-start; gap: 15px; }
+    .recarga-cat-icon { width: 44px; height: 44px; font-size: 1.3rem; margin-bottom: 0; flex-shrink: 0; }
+    .recargas-request-banner { padding: 18px; }
+    .btn-solicitar-producto { width: 100%; justify-content: center; }
+}
+
+        /* ==================== BANNER BLACK FRIDAY ==================== */
+        .bf-banner-wrapper {
             display: flex;
-            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            margin: -6px 0 22px 0;
+            padding: 0 12px;
+        }
+
+        .bf-banner-card {
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 2px;
-            transition: background 0.2s, border-color 0.2s;
-        }
-
-        .package-price-old {
-            font-size: 0.72rem;
-            font-weight: 600;
-            color: #9ca3af;
-            text-decoration: line-through;
-            line-height: 1.1;
-        }
-
-        .package-price-current {
-            font-size: 0.92rem;
-            font-weight: 800;
-            color: #ffffff;
-            line-height: 1.2;
-        }
-
-        .package-card.active .package-price-badge {
-            background: #0e1320;
-            border-color: #00FFEF;
-        }
-
-        .package-card.active .package-price-current {
-            color: #00FFEF;
-        }
-
-        /* Asegurar visibilidad de la vista de detalle de videojuego */
-        .view-section {
-            display: none;
-        }
-        .view-section.active {
-            display: block !important;
-        }
-
-        /* ==================== CATÁLOGO Y FICHA DETALLADA DE VIDEOJUEGOS ==================== */
-        .vj-kicker {
-            font-size: 0.72rem;
-            font-weight: 800;
-            color: #00FFEF;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 4px;
-        }
-
-        .vj-cat-title {
-            font-size: 2.2rem;
-            font-weight: 900;
-            color: #ffffff;
-            text-transform: uppercase;
-            margin-bottom: 6px;
-        }
-
-        .vj-cat-sub {
-            color: #9ca3af;
-            font-size: 0.9rem;
-            margin-bottom: 24px;
-        }
-
-        .vj-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 20px;
-        }
-
-        .vj-card {
-            background: #0b0f19;
-            border: 1px solid #1f2937;
-            border-radius: 18px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-            cursor: pointer;
-        }
-
-        .vj-card:hover {
-            transform: translateY(-4px);
-            border-color: #00FFEF;
-            box-shadow: 0 10px 28px rgba(0, 255, 239, 0.18);
-        }
-
-        .vj-card-cover {
-            position: relative;
-            width: 100%;
-            height: 175px;
-            background: #111827;
-            overflow: hidden;
-        }
-
-        .vj-card-cover img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.3s ease;
-        }
-
-        .vj-card:hover .vj-card-cover img {
-            transform: scale(1.05);
-        }
-
-        .vj-console-pill {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            background: rgba(4, 6, 11, 0.85);
-            backdrop-filter: blur(6px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: #ffffff;
-            font-size: 0.62rem;
-            font-weight: 800;
-            padding: 4px 10px;
-            border-radius: 20px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .vj-card-body {
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            justify-content: space-between;
-        }
-
-        .vj-type-tag {
-            font-size: 0.65rem;
-            font-weight: 800;
-            color: #00FFEF;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin-bottom: 6px;
-            display: block;
-        }
-
-        .vj-card-title {
-            font-size: 1.05rem;
-            font-weight: 900;
-            color: #ffffff;
-            text-transform: uppercase;
-            line-height: 1.25;
-            margin-bottom: 8px;
-        }
-
-        .vj-card-desc {
-            font-size: 0.78rem;
-            color: #9ca3af;
-            line-height: 1.45;
-            margin-bottom: 18px;
-        }
-
-        .vj-price-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: 12px;
-            border-top: 1px solid #151c2c;
-            margin-bottom: 14px;
-        }
-
-        .vj-price-from {
-            font-size: 1rem;
-            font-weight: 900;
-            color: #ffffff;
-        }
-
-        .vj-price-hint {
-            font-size: 0.72rem;
-            color: #9ca3af;
-            text-align: right;
-        }
-
-        .btn-vj-ver {
-            width: 100%;
-            background: #131b2e;
-            border: 1px solid #1f2937;
-            color: #ffffff;
-            padding: 10px;
-            border-radius: 10px;
-            font-size: 0.8rem;
-            font-weight: 800;
-            text-align: center;
-            transition: all 0.2s;
-        }
-
-        .vj-card:hover .btn-vj-ver {
-            background: #00FFEF;
-            color: #04060b;
-            border-color: #00FFEF;
-        }
-
-        /* ==================== VISTA DETALLE DE VIDEOJUEGO ==================== */
-        .vj-detail-layout {
-            display: grid;
-            grid-template-columns: 1fr 1.05fr;
-            gap: 26px;
-            margin-bottom: 24px;
-        }
-
-        .vj-detail-left {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .vj-detail-cover-box {
-            position: relative;
-            background: #0b0f19;
-            border: 1px solid #1f2937;
-            border-radius: 20px;
-            overflow: hidden;
-            height: 330px;
-        }
-
-        .vj-detail-cover-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .vj-badges-3col {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-        }
-
-        .vj-mini-badge {
-            background: #0b0f19;
-            border: 1px solid #1f2937;
-            border-radius: 14px;
-            padding: 14px 10px;
-            text-align: center;
-        }
-
-        .vj-mini-badge-title {
-            font-size: 0.75rem;
-            font-weight: 800;
-            color: #ffffff;
-            margin-bottom: 4px;
-        }
-
-        .vj-mini-badge-sub {
-            font-size: 0.68rem;
-            color: #9ca3af;
-            line-height: 1.3;
-        }
-
-        .vj-detail-right {
-            background: #0b0f19;
-            border: 1px solid #1f2937;
-            border-radius: 20px;
-            padding: 28px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .vj-detail-title {
-            font-size: 2rem;
-            font-weight: 900;
-            color: #ffffff;
-            text-transform: uppercase;
-            line-height: 1.15;
-            margin: 6px 0 12px 0;
-        }
-
-        .vj-console-inline {
-            display: inline-block;
-            background: #131b2e;
-            border: 1px solid #2b3548;
-            color: #ffffff;
-            font-size: 0.68rem;
-            font-weight: 800;
-            padding: 5px 12px;
-            border-radius: 20px;
-            text-transform: uppercase;
-            margin-bottom: 14px;
-        }
-
-        .vj-trust-line {
-            font-size: 0.78rem;
-            color: #9ca3af;
-            margin-bottom: 14px;
-        }
-
-        .vj-trust-line span {
-            color: #00FFEF;
-            margin-right: 6px;
-        }
-
-        .vj-detail-desc {
-            font-size: 0.86rem;
-            color: #d1d5db;
-            line-height: 1.5;
-            padding-bottom: 18px;
-            border-bottom: 1px solid #151c2c;
-            margin-bottom: 18px;
-        }
-
-        .vj-price-big-label {
-            font-size: 0.68rem;
-            font-weight: 800;
-            color: #9ca3af;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin-bottom: 4px;
-        }
-
-        .vj-price-big-row {
-            display: flex;
-            align-items: baseline;
-            gap: 10px;
-            margin-bottom: 18px;
-        }
-
-        .vj-price-big-val {
-            font-size: 2.1rem;
-            font-weight: 900;
-            color: #ffffff;
-        }
-
-        .vj-price-big-mod {
-            font-size: 0.78rem;
-            color: #9ca3af;
-        }
-
-        .vj-select-label {
-            font-size: 0.7rem;
-            font-weight: 800;
-            color: #9ca3af;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin-bottom: 8px;
-            display: block;
-        }
-
-        .vj-modalidad-select {
-            width: 100%;
-            background: #070a12;
-            border: 1px solid #1f2937;
-            border-radius: 12px;
-            padding: 13px 16px;
-            color: #ffffff;
-            font-size: 0.9rem;
-            font-weight: 600;
-            outline: none;
-            margin-bottom: 16px;
-            cursor: pointer;
-        }
-
-        .vj-modalidad-select:focus {
-            border-color: #00FFEF;
-        }
-
-        .vj-actions-row {
-            display: grid;
-            grid-template-columns: 1.3fr 1fr;
-            gap: 12px;
-            margin-top: 16px;
-            margin-bottom: 16px;
-        }
-
-        .btn-vj-buy-now {
-            background: #00FFEF;
-            color: #04060b;
-            border: none;
-            padding: 14px 18px;
-            border-radius: 12px;
-            font-weight: 900;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            box-shadow: 0 4px 15px rgba(0, 255, 239, 0.3);
-        }
-
-        .btn-vj-buy-now:hover {
-            background: #00e6d6;
-            transform: translateY(-1px);
-        }
-
-        .btn-vj-keep-shopping {
-            background: #131b2e;
-            border: 1px solid #1f2937;
-            color: #ffffff;
-            padding: 14px 18px;
-            border-radius: 12px;
-            font-weight: 800;
-            font-size: 0.88rem;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .btn-vj-keep-shopping:hover {
-            border-color: #00FFEF;
-            color: #00FFEF;
-        }
-
-        .vj-verify-note {
-            background: #070a12;
-            border: 1px solid #1f2937;
-            border-radius: 12px;
-            padding: 12px 14px;
-            font-size: 0.76rem;
-            color: #9ca3af;
-            line-height: 1.4;
-        }
-
-        .vj-bottom-info-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        .vj-info-card {
-            background: #0b0f19;
-            border: 1px solid #1f2937;
-            border-radius: 18px;
-            padding: 22px 24px;
-        }
-
-        .vj-info-card h4 {
-            font-size: 0.95rem;
-            font-weight: 900;
-            color: #ffffff;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .vj-info-card p {
-            font-size: 0.82rem;
-            color: #9ca3af;
-            line-height: 1.5;
-        }
-
-        @media (max-width: 900px) {
-            .vj-detail-layout,
-            .vj-bottom-info-grid {
-                grid-template-columns: 1fr;
-            }
-            .vj-detail-cover-box {
-                height: 230px;
-            }
-            .vj-actions-row {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* ==================== NUEVO DISEÑO SECCIÓN RECARGAS ==================== */
-        .recargas-hero-wrapper {
-            max-width: 960px;
-            margin: 10px auto 30px auto;
-        }
-
-        .recargas-kicker {
-            font-size: 0.72rem;
-            font-weight: 800;
-            color: #00FFEF;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 6px;
-        }
-
-        .recargas-main-title {
-            font-size: 2.3rem;
-            font-weight: 900;
-            color: #ffffff;
-            text-transform: uppercase;
-            line-height: 1.15;
-            margin-bottom: 8px;
-        }
-
-        .recargas-main-title span {
-            color: #00FFEF;
-            text-shadow: 0 0 12px rgba(0, 255, 239, 0.35);
-        }
-
-        .recargas-subtitle {
-            color: #9ca3af;
-            font-size: 0.92rem;
-            margin-bottom: 24px;
-        }
-
-        .recargas-search-label {
-            display: block;
-            font-size: 0.7rem;
-            font-weight: 800;
-            color: #9ca3af;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 8px;
-        }
-
-        .recargas-search-box {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: #0b0f19;
-            border: 1.5px solid #1f2937;
-            border-radius: 14px;
-            padding: 14px 18px;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        .recargas-search-box:focus-within {
-            border-color: #00FFEF;
-            box-shadow: 0 0 15px rgba(0, 255, 239, 0.2);
-        }
-
-        .recargas-search-box svg {
-            width: 18px;
-            height: 18px;
-            fill: #00FFEF;
-            flex-shrink: 0;
-        }
-
-        .recargas-search-box input {
-            background: transparent;
-            border: none;
-            outline: none;
-            color: #ffffff;
-            font-size: 0.95rem;
-            width: 100%;
-        }
-
-        .recargas-search-hint {
-            font-size: 0.75rem;
-            color: #6b7280;
-            margin-top: 8px;
-            margin-bottom: 28px;
-        }
-
-        /* Grid de 3 Categorías (Videojuegos, Gift Cards, Recargas) */
-        .recargas-cat-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-            margin-bottom: 28px;
-        }
-
-        .recarga-cat-card {
-            background: linear-gradient(145deg, #0e1424 0%, #090d18 100%);
-            border: 1px solid #1f2937;
-            border-radius: 18px;
-            padding: 28px 18px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-
-        .recarga-cat-card:hover,
-        .recarga-cat-card.active {
-            border-color: #00FFEF;
-            background: linear-gradient(145deg, #101b2e 0%, #0b1120 100%);
-            transform: translateY(-4px);
-            box-shadow: 0 10px 25px rgba(0, 255, 239, 0.18);
-        }
-
-        .recarga-cat-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
-            background: rgba(0, 255, 239, 0.08);
-            border: 1px solid rgba(0, 255, 239, 0.25);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.6rem;
-            margin-bottom: 4px;
-        }
-
-        .recarga-cat-title {
-            font-size: 1.05rem;
-            font-weight: 800;
-            color: #ffffff;
-        }
-
-        .recarga-cat-sub {
-            font-size: 0.78rem;
-            color: #9ca3af;
-        }
-
-        /* Banner Inferior "Solicitar un producto" */
-        .recargas-request-banner {
-            background: linear-gradient(135deg, #0b1324 0%, #0a1c26 50%, #0b0f19 100%);
-            border: 1px solid rgba(0, 255, 239, 0.3);
-            border-radius: 18px;
-            padding: 24px 28px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
             flex-wrap: wrap;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+            gap: 10px 14px;
+            background: linear-gradient(135deg, #0b0f19 0%, #071318 100%);
+            border: 1px solid rgba(0, 255, 239, 0.35);
+            border-radius: 16px;
+            padding: 9px 18px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(0, 255, 239, 0.12);
         }
 
-        .recargas-request-text h3 {
-            font-size: 1.15rem;
+        .bf-title {
+            font-size: 0.85rem;
             font-weight: 900;
-            color: #ffffff;
+            letter-spacing: 1px;
             text-transform: uppercase;
-            margin-bottom: 4px;
-        }
-
-        .recargas-request-text p {
-            font-size: 0.85rem;
-            color: #9ca3af;
-        }
-
-        .btn-solicitar-producto {
-            background: #00FFEF;
-            color: #04060b;
-            padding: 13px 22px;
-            border-radius: 12px;
-            font-weight: 900;
-            font-size: 0.85rem;
-            text-decoration: none;
+            color: #ffffff;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 15px rgba(0, 255, 239, 0.3);
-            white-space: nowrap;
         }
 
-        .btn-solicitar-producto:hover {
-            background: #00e6d6;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0, 255, 239, 0.5);
+        .bf-title span {
+            color: #00FFEF;
+            text-shadow: 0 0 10px rgba(0, 255, 239, 0.45);
+        }
+
+        .bf-countdown {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: #00FFEF;
+            background: rgba(4, 6, 11, 0.85);
+            border: 1px solid rgba(0, 255, 239, 0.22);
+            padding: 4px 11px;
+            border-radius: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .bf-clock-icon {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+            stroke: #00FFEF;
         }
 
         @media (max-width: 768px) {
-            .recargas-main-title { font-size: 1.65rem; }
-            .recargas-cat-grid { grid-template-columns: 1fr; gap: 12px; }
-            .recarga-cat-card { flex-direction: row; text-align: left; padding: 16px; justify-content: flex-start; gap: 15px; }
-            .recarga-cat-icon { width: 44px; height: 44px; font-size: 1.3rem; margin-bottom: 0; flex-shrink: 0; }
-            .recargas-request-banner { padding: 18px; }
-            .btn-solicitar-producto { width: 100%; justify-content: center; }
+            .bf-banner-card {
+                padding: 8px 14px;
+                gap: 6px 10px;
+            }
+            .bf-title {
+                font-size: 0.78rem;
+            }
+            .bf-countdown {
+                font-size: 0.8rem;
+                padding: 3px 9px;
+            }
         }
 
-        /* ==================== GORRO DE NAVIDAD EN EL LOGO ==================== */
-.logo-s-wrapper {
-    position: relative;
-    display: inline-block;
-    color: #ffffff !important; /* Mantiene la 'S' blanca */
-}
-
-.santa-hat-svg {
-    position: absolute;
-    top: -13px;      /* Ajusta la altura sobre la S */
-    left: -9px;      /* Ajusta la posición horizontal */
-    width: 27px;     /* Tamaño del gorro */
-    height: auto;
-    transform: rotate(-18deg); /* Inclinación natural hacia la izquierda */
-    pointer-events: none;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
-    z-index: 2;
-}
-
-    /* Colores oficiales de cada plataforma */
-    .p-logo.netflix {
-        color: #e50914;
-        border: 1px solid rgba(229, 9, 20, 0.4);
-        box-shadow: 0 0 6px rgba(229, 9, 20, 0.2);
-    }
-    .p-logo.disney {
-        color: #113ccf;
-        border: 1px solid rgba(17, 60, 207, 0.4);
-        box-shadow: 0 0 6px rgba(17, 60, 207, 0.2);
-    }
-    .p-logo.max {
-        color: #9146ff;
-        border: 1px solid rgba(145, 70, 255, 0.4);
-        box-shadow: 0 0 6px rgba(145, 70, 255, 0.2);
-    }
-    .p-logo.prime {
-        color: #00a8e1;
-        border: 1px solid rgba(0, 168, 225, 0.4);
-        box-shadow: 0 0 6px rgba(0, 168, 225, 0.2);
-    }
-    .p-logo.tv {
-        color: #ffffff;
-        border: 1px solid rgba(255, 255, 255, 0.4);
-        box-shadow: 0 0 6px rgba(255, 255, 255, 0.2);
-    }
-
-    .promo-badge {
-        background: rgba(255, 204, 0, 0.1);
-        border: 1px solid rgba(255, 204, 0, 0.35);
-        color: #ffcc00;
-        font-size: 0.7rem;
-        font-weight: 700;
-        padding: 6px 16px;
-        border-radius: 20px;
-        display: inline-block;
-        margin-bottom: 20px;
-        letter-spacing: 1.5px;
-    }
-
-    .promo-title {
-        font-size: 2.2rem;
-        font-weight: 900;
-        font-style: italic;
-        line-height: 1.1;
-        margin-bottom: 20px;
-        text-transform: uppercase;
-    }
-
-    .title-white {
-        color: #ffffff;
-        display: block;
-    }
-
-    .title-gold {
-        color: #ffcc00;
-        display: block;
-        margin-top: 4px;
-    }
-
-    .promo-discount-box {
-        background: #0b0f19;
-        border: 1px solid #ffcc00;
-        border-radius: 40px;
-        padding: 12px 20px;
-        margin-bottom: 25px;
-        box-shadow: 0 0 15px rgba(255, 204, 0, 0.15);
-    }
-
-    .disc-text {
-        color: #e5e7eb;
-        font-size: 0.95rem;
-        font-style: italic;
-    }
-
-    .disc-highlight {
-        color: #ffcc00;
-        font-size: 0.95rem;
-        font-weight: 800;
-        font-style: italic;
-    }
-
-    .promo-btn {
-        background: linear-gradient(135deg, #ffdd33, #f59e0b);
-        color: #0b0f19;
-        border: none;
-        width: 100%;
-        padding: 15px 20px;
-        border-radius: 14px;
-        font-size: 0.9rem;
-        font-weight: 800;
-        cursor: pointer;
-        text-decoration: none;
-        display: inline-block;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 20px rgba(255, 204, 0, 0.4);
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        box-sizing: border-box;
-    }
-
-    .promo-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 25px rgba(255, 204, 0, 0.6);
-        background: linear-gradient(135deg, #ffee55, #fbbf24);
-    }
-	
-	/* Estilos para asegurar que la nieve cubra toda la pantalla sin bloquear clics */
-    #snow-container {
-        position: fixed !important;
-        top: 0 !important;
-        left: 0 !important;
-        width: 100vw !important;
-        height: 100vh !important;
-        pointer-events: none !important;
-        z-index: 9999 !important;
-        overflow: hidden !important;
-    }
-
-    .snowflake {
-        position: absolute;
-        top: -30px;
-        color: rgba(255, 255, 255, 0.7);
-        user-select: none;
-        z-index: 9999;
-        animation: globalFall linear infinite;
-        text-shadow: 0 0 6px rgba(0, 255, 239, 0.5);
-    }
-
-    @keyframes globalFall {
-        0% {
-            transform: translateY(-30px) translateX(0px);
-            opacity: 1;
+        .promo-card-gold {
+            background: radial-gradient(circle at center, #111827 0%, #060910 100%);
+            border: 1.5px solid #ffcc00;
+            border-radius: 24px;
+            padding: 35px 25px;
+            text-align: center;
+            max-width: 420px;
+            margin: 30px auto;
+            box-shadow: 0 0 30px rgba(255, 204, 0, 0.2), inset 0 0 20px rgba(255, 204, 0, 0.05);
+            font-family: inherit;
+            box-sizing: border-box;
         }
-        100% {
-            transform: translateY(105vh) translateX(25px);
-            opacity: 0.1;
+
+        .promo-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            background: #080b13;
+            border: 1px solid #1f2937;
+            padding: 10px 12px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
         }
-    }
+
+        .p-logo {
+            font-size: 0.6rem;
+            font-weight: 800;
+            padding: 4px 7px;
+            border-radius: 6px;
+            background: #111827;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
 
         /* ==================== MODAL DE TÉRMINOS Y CONDICIONES ==================== */
         .terms-modal-overlay {
@@ -1172,6 +1123,230 @@
             box-shadow: 0 6px 25px rgba(255, 204, 0, 0.6);
             background: linear-gradient(135deg, #ffee55, #fbbf24);
         }
+
+        /* ==================== EFECTO BLACK FRIDAY (DESTELLOS) ==================== */
+#bf-particles-container {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    pointer-events: none !important;
+    z-index: 9999 !important;
+    overflow: hidden !important;
+}
+
+.bf-spark {
+    position: absolute;
+    top: -25px;
+    color: rgba(0, 255, 239, 0.75);
+    user-select: none;
+    z-index: 9999;
+    animation: bfSparkFall linear infinite;
+    text-shadow: 0 0 8px rgba(0, 255, 239, 0.55);
+}
+
+@keyframes bfSparkFall {
+    0% {
+        transform: translateY(-25px) translateX(0px) rotate(0deg);
+        opacity: 0.95;
+    }
+    100% {
+        transform: translateY(105vh) translateX(20px) rotate(180deg);
+        opacity: 0.1;
+    }
+}
+
+.logo-s-wrapper {
+    position: relative;
+    display: inline-block;
+    color: #ffffff !important;
+}
+
+.bf-badge-tag {
+    position: absolute;
+    top: -12px;
+    right: -28px;
+    background: #00FFEF;
+    color: #04060b;
+    font-size: 0.55rem;
+    font-weight: 900;
+    padding: 2px 5px;
+    border-radius: 5px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    pointer-events: none;
+    box-shadow: 0 0 10px rgba(0, 255, 239, 0.55);
+    z-index: 2;
+}
+
+        .nav-links a,
+        .logo-nav,
+        .btn-region,
+        .nav-bar *,
+        .service-card {
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        .nav-links a,
+        .logo-nav,
+        .btn-region {
+            cursor: pointer !important;
+        }
+
+        .category-pills-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 5px 0 15px 0;
+            margin-bottom: 15px;
+        }
+        .pill-btn {
+            background: #0b0f19;
+            border: 1px solid #1f2937;
+            color: #9ca3af;
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            user-select: none;
+        }
+        .pill-btn:hover {
+            border-color: #00FFEF;
+            color: #ffffff;
+            background: #0e1320;
+        }
+        .pill-btn.active {
+            background: #0e1320;
+            border: 1.5px solid #00FFEF;
+            color: #00FFEF;
+            box-shadow: 0 0 12px rgba(0, 255, 239, 0.25);
+        }
+        .pill-icon {
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .category-pills-bar {
+                gap: 8px;
+                padding: 0 0 12px 0;
+                margin-bottom: 10px;
+            }
+            .pill-btn {
+                padding: 6px 12px;
+                font-size: 0.75rem;
+                gap: 5px;
+            }
+            .pill-icon {
+                font-size: 0.85rem;
+            }
+        }
+
+        header.main-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 255, 239, 0.08);
+            box-shadow: 0 10px 30px rgba(0, 255, 239, 0.05);
+        }
+
+        .top-subbar-mobile { display: none; justify-content: space-between; align-items: center; padding: 8px 16px; background: #070a12; border-bottom: 1px solid #151c2c; font-size: 0.78rem; color: #9ca3af; }
+        nav.nav-bar { display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; }
+
+        .logo-nav { font-weight: 900; font-size: 1.6rem; letter-spacing: 1px; color: #fff; display: flex; align-items: center; text-transform: uppercase; cursor: pointer; text-shadow: 0 0 10px rgba(0, 255, 239, 0.4); }
+        .logo-nav span { color: #00FFEF; }
+		
+		/* ==================== ETIQUETA COLGANTE BLACK FRIDAY EN LOGO ==================== */
+.logo-nav {
+    position: relative;
+}
+
+.bf-hang-tag {
+    position: absolute;
+    top: 100%;
+    left: 18px;
+    margin-top: 2px;
+    transform-origin: top center;
+    transform: rotate(-8deg);
+    animation: bfTagSwing 3.4s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 20;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Cordón de la etiqueta */
+.bf-hang-string {
+    width: 1.5px;
+    height: 11px;
+    background: linear-gradient(to bottom, #9ca3af, #00FFEF);
+    display: block;
+}
+
+/* Cuerpo de la etiqueta */
+.bf-hang-body {
+    position: relative;
+    background: linear-gradient(145deg, #0d1322 0%, #060911 100%);
+    border: 1px solid #00FFEF;
+    color: #ffffff;
+    font-size: 0.56rem;
+    font-weight: 900;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    padding: 3px 8px 3px 13px;
+    border-radius: 4px 10px 10px 4px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.65), 0 0 10px rgba(0, 255, 239, 0.25);
+    white-space: nowrap;
+}
+
+/* Perforación tipo etiqueta de tienda */
+.bf-hang-body::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4.5px;
+    height: 4.5px;
+    border-radius: 50%;
+    background: #04060b;
+    border: 1px solid #00FFEF;
+}
+
+.bf-hang-body span {
+    color: #00FFEF;
+}
+
+@keyframes bfTagSwing {
+    0%, 100% { transform: rotate(-7deg); }
+    50% { transform: rotate(-11deg); }
+}
+
+@media (max-width: 768px) {
+    .bf-hang-tag {
+        left: 12px;
+    }
+    .bf-hang-string {
+        height: 8px;
+    }
+    .bf-hang-body {
+        font-size: 0.5rem;
+        padding: 2px 6px 2px 11px;
+    }
+}
 
         .nav-links { display: flex; gap: 22px; align-items: center; list-style: none; font-size: 0.9rem; }
         .nav-links a { color: #d1d5db; text-decoration: none; transition: color 0.2s; cursor: pointer; display: flex; align-items: center; gap: 4px; font-weight: 500; white-space: nowrap; }
@@ -1549,36 +1724,27 @@
         <nav class="nav-bar">
             <button class="mobile-menu-btn" onclick="toggleDrawer()">☰</button>
 			
-            <!-- ==================== EFECTO DE NIEVE GLOBAL ==================== -->
-<div id="snow-container"></div>
+					<!-- ==================== EFECTO DE BLACK F ==================== -->
+<div id="bf-particles-container"></div>
 
-			<!-- Logo STREAMIX con Gorro de Navidad -->
+			<!-- Logo STREAMIX con etiqueta colgante Black Friday -->
 <div class="logo-nav" onclick="mostrarVista('servicios')">
-    <span class="logo-s-wrapper">
-        S
-        <!-- SVG Gorro de Navidad -->
-        <svg class="santa-hat-svg" viewBox="0 0 64 54" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Cuerpo rojo del gorro -->
-            <path d="M12 36C12 20 24 8 40 8C48 8 54 13 56 18C52 16 46 17 43 21C41 25 43 32 45 36H12Z" fill="#E61919"/>
-            <!-- Sombra sutil del gorro -->
-            <path d="M36 8C45 8 53 13 56 18C52 16 46 17 43 21C42 23 42 26 43 29C39 22 36 14 36 8Z" fill="#B81010"/>
-            <!-- Pompón blanco -->
-            <circle cx="56" cy="19" r="6.5" fill="#FFFFFF"/>
-            <!-- Borde de felpa blanco -->
-            <rect x="8" y="33" width="40" height="10" rx="5" fill="#FFFFFF"/>
-        </svg>
-    </span>TREA<span>MIX</span>
+    <span class="logo-s-wrapper">S</span>TREAM<span>IX</span>
+    <span class="bf-hang-tag">
+        <span class="bf-hang-string"></span>
+        <span class="bf-hang-body">BLACK <span>FRIDAY</span></span>
+    </span>
 </div>
 
             <!-- Menú Principal Desktop -->
             <ul class="nav-links">
-                <li><a id="nav-recargas" onclick="mostrarVista('recargas')">Recargas</a></li>
-                <li><a id="nav-servicios" class="active" onclick="mostrarVista('servicios')">Servicios</a></li>
-                <li><a id="nav-distribuidores" onclick="solicitarAccesoDistribuidores()">👑 Distribuidores</a></li>
-                <li><a id="nav-buscar" onclick="mostrarVista('buscar')">🔍 Buscar datos</a></li>
-                <li><a id="nav-resenas" href="#reseñas" onclick="mostrarVista('resenas', true)">Reseñas</a></li>
-                <li><a id="nav-soporte" onclick="mostrarVista('soporte')">Soporte</a></li>
-            </ul>
+    <li><a id="nav-recargas" onclick="mostrarVista('recargas')">Recargas</a></li>
+    <li><a id="nav-servicios" class="active" onclick="mostrarVista('servicios')">Servicios</a></li>
+    <li><a id="nav-distribuidores" onclick="solicitarAccesoDistribuidores()">👑 Distribuidores</a></li>
+    <li><a id="nav-buscar" onclick="mostrarVista('buscar')">🔍 Buscar datos</a></li>
+    <li><a id="nav-resenas" href="#reseñas" onclick="mostrarVista('resenas', true)">Reseñas</a></li>
+    <li><a id="nav-soporte" onclick="mostrarVista('soporte')">Soporte</a></li>
+</ul>
             
             <div class="nav-right-actions">
                 <button class="search-icon-btn" onclick="mostrarVista('buscar')" title="Buscar datos">
@@ -1602,17 +1768,8 @@
             <li><a onclick="mostrarVista('servicios'); toggleDrawer();">Servicios</a></li>
             <li><a onclick="solicitarAccesoDistribuidores(); toggleDrawer();">👑 Distribuidores</a></li>
             <li><a onclick="mostrarVista('buscar'); toggleDrawer();">🔍 Buscar datos</a></li>
-            <li><a href="#reseñas" onclick="mostrarVista('resenas', true); toggleDrawer();">Reseñas</a></li>
+			<li><a href="#reseñas" onclick="mostrarVista('resenas', true); toggleDrawer();">Reseñas</a></li>
             <li><a onclick="mostrarVista('soporte'); toggleDrawer();">Soporte</a></li>
-            
-            <!-- Separador visual y categorías -->
-            <hr style="border-color: #1f2937; margin: 5px 0;">
-            <li><a onclick="mostrarVista('servicios'); filtrarSeccion('cines', this); toggleDrawer();">🎬 Cines y Series</a></li>
-            <li><a onclick="mostrarVista('servicios'); filtrarSeccion('iptv', this); toggleDrawer();">📺 TV en Vivo & IPTV</a></li>
-            <li><a onclick="mostrarVista('servicios'); filtrarSeccion('musica', this); toggleDrawer();">🎵 Música</a></li>
-            <li><a onclick="mostrarVista('servicios'); filtrarSeccion('ia', this); toggleDrawer();">✨ IA & Diseño</a></li>
-            <li><a onclick="mostrarVista('servicios'); filtrarSeccion('giftcards', this); toggleDrawer();">🎁 Gift Cards</a></li>
-            <li><a onclick="mostrarVista('servicios'); filtrarSeccion('otros', this); toggleDrawer();">⚡ Otros Servicios</a></li>
         </ul>
     </div>
 
@@ -1675,53 +1832,67 @@
 
     <div class="container">
 	
-        <div class="badge-estado-wrapper">
-            <div id="estado-tienda-container" class="badge-estado-tienda cerrado">
-                <span class="punto-estado"></span>
-                <span id="texto-estado-tienda">Verificando horario...</span>
-            </div>
+	<div class="badge-estado-wrapper">
+    <div id="estado-tienda-container" class="badge-estado-tienda cerrado">
+        <span class="punto-estado"></span>
+        <span id="texto-estado-tienda">Verificando horario...</span>
+    </div>
+</div>
+
+<!-- ==================== BANNER BLACK FRIDAY (7 DÍAS) ==================== -->
+<div class="bf-banner-wrapper">
+    <div class="bf-banner-card">
+        <div class="bf-title">⚡ <span>BLACK FRIDAY</span></div>
+        <div class="bf-countdown" id="bf-countdown-clock">
+            <svg class="bf-clock-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span id="bf-timer-text">7D 00H 00M 00S</span>
         </div>
+    </div>
+</div>
 
-        <!-- Modal Términos y Condiciones al Entrar -->
-        <div class="terms-modal-overlay" id="modalTerminos">
-            <div class="terms-modal-card">
-                <div class="terms-modal-header">
-                    <span style="font-size: 1.4rem;">📜</span>
-                    <div class="terms-modal-title">Términos y <span>Condiciones</span></div>
-                </div>
-                
-                <div class="terms-modal-body">
-                    <p>Bienvenido a <strong>Streamix Venezuela</strong>. Al acceder y utilizar nuestros servicios, usted acepta los siguientes términos y condiciones. Le recomendamos leerlos con atención.</p>
-
-                    <h4>1. Objeto del servicio</h4>
-                    <p>Streamix ofrece acceso a cuentas y suscripciones de plataformas digitales de entretenimiento, bajo modalidad de perfiles individuales, cuentas compartidas o planes especiales.</p>
-
-                    <h4>2. Soporte y acompañamiento</h4>
-                    <p>Brindamos soporte completo y especializado durante todo el tiempo que dure el servicio contratado, sin importar la modalidad o plan elegido.</p>
-                    <p>El soporte técnico y atención al cliente se proporciona únicamente a través de nuestros canales oficiales de contacto para garantizar la seguridad y calidad del servicio.</p>
-                    <p>En caso de presentarse inconvenientes técnicos o problemas con el servicio, nuestro equipo buscará una solución oportuna y efectiva dentro de nuestras posibilidades técnicas.</p>
-
-                    <h4>3. Vigencia y renovaciones</h4>
-                    <p>Cada suscripción tiene una vigencia claramente definida según el plan específico contratado por el cliente, desde planes mensuales hasta anuales.</p>
-                    <p>El acceso al servicio finaliza automáticamente al cumplirse el tiempo establecido en el plan, sin prórroga automática, salvo que el cliente decida renovar activamente.</p>
-                    <p>Para asegurar la continuidad del servicio sin interrupciones, las renovaciones deben realizarse antes de la fecha de vencimiento establecida en el plan contratado.</p>
-
-                    <h4>4. Pagos y reembolsos</h4>
-                    <ul>
-                        <li><strong>a.</strong> Todos los pagos se realizan por adelantado. No se realizan reembolsos una vez activado el servicio o entregado el producto. En caso de alguna falla o caída del servicio, el tiempo de garantía es de 24h a 72h si es por caída masiva.</li>
-                        <li><strong>b.</strong> En caso de fallas atribuibles a Streamix, se ofrecerá reposición de los días faltantes o compensación según corresponda.</li>
-                        <li><strong>c.</strong> En caso de caída de un servicio con menos de 5 días para finalizar su membresía se hará el reembolso de los días restantes, sin excepción.</li>
-                    </ul>
-
-                    <h4>5. Aceptación</h4>
-                    <p>Al adquirir un producto o servicio con Streamix el usuario reconoce haber leído, entendido y aceptado los presentes Términos y Condiciones.</p>
-                </div>
-
-                <button class="btn-accept-terms" onclick="aceptarTerminosIniciales()">
-                    ENTENDIDO Y ACEPTO LOS TÉRMINOS
-                </button>
+<!-- Modal Términos y Condiciones al Entrar -->
+    <div class="terms-modal-overlay" id="modalTerminos">
+        <div class="terms-modal-card">
+            <div class="terms-modal-header">
+                <span style="font-size: 1.4rem;">📜</span>
+                <div class="terms-modal-title">Términos y <span>Condiciones</span></div>
             </div>
+            
+            <div class="terms-modal-body">
+                <p>Bienvenido a <strong>Streamix Venezuela</strong>. Al acceder y utilizar nuestros servicios, usted acepta los siguientes términos y condiciones. Le recomendamos leerlos con atención.</p>
+
+                <h4>1. Objeto del servicio</h4>
+                <p>Streamix ofrece acceso a cuentas y suscripciones de plataformas digitales de entretenimiento, bajo modalidad de perfiles individuales, cuentas compartidas o planes especiales.</p>
+
+                <h4>2. Soporte y acompañamiento</h4>
+                <p>Brindamos soporte completo y especializado durante todo el tiempo que dure el servicio contratado, sin importar la modalidad o plan elegido.</p>
+                <p>El soporte técnico y atención al cliente se proporciona únicamente a través de nuestros canales oficiales de contacto para garantizar la seguridad y calidad del servicio.</p>
+                <p>En caso de presentarse inconvenientes técnicos o problemas con el servicio, nuestro equipo buscará una solución oportuna y efectiva dentro de nuestras posibilidades técnicas.</p>
+
+                <h4>3. Vigencia y renovaciones</h4>
+                <p>Cada suscripción tiene una vigencia claramente definida según el plan específico contratado por el cliente, desde planes mensuales hasta anuales.</p>
+                <p>El acceso al servicio finaliza automáticamente al cumplirse el tiempo establecido en el plan, sin prórroga automática, salvo que el cliente decida renovar activamente.</p>
+                <p>Para asegurar la continuidad del servicio sin interrupciones, las renovaciones deben realizarse antes de la fecha de vencimiento establecida en el plan contratado.</p>
+
+                <h4>4. Pagos y reembolsos</h4>
+                <ul>
+                    <li><strong>a.</strong> Todos los pagos se realizan por adelantado. No se realizan reembolsos una vez activado el servicio o entregado el producto. En caso de alguna falla o caída del servicio, el tiempo de garantía es de 24h a 72h si es por caída masiva.</li>
+                    <li><strong>b.</strong> En caso de fallas atribuibles a Streamix, se ofrecerá reposición de los días faltantes o compensación según corresponda.</li>
+                    <li><strong>c.</strong> En caso de caída de un servicio con menos de 5 días para finalizar su membresía se hará el reembolso de los días restantes, sin excepción.</li>
+                </ul>
+
+                <h4>5. Aceptación</h4>
+                <p>Al adquirir un producto o servicio con Streamix el usuario reconoce haber leído, entendido y aceptado los presentes Términos y Condiciones.</p>
+            </div>
+
+            <button class="btn-accept-terms" onclick="aceptarTerminosIniciales()">
+                ENTENDIDO Y ACEPTO LOS TÉRMINOS
+            </button>
         </div>
+    </div>
 
         <!-- ==================== VISTA 1: SERVICIOS ==================== -->
         <div id="vista-servicios" class="view-section active">
@@ -1739,56 +1910,56 @@
             </div>
 			
 			<!-- ==================== TARJETA DORADA CON COLORES OFICIALES ==================== -->
-            <div class="promo-card-gold">
-                <!-- Fila de logotipos con sus colores -->
-                <div class="promo-logos">
-                    <span class="p-logo netflix">NETFLIX</span>
-                    <span class="p-logo disney">Disney+</span>
-                    <span class="p-logo max">max</span>
-                    <span class="p-logo prime">prime video</span>
-                </div>
+<div class="promo-card-gold">
+    <!-- Fila de logotipos con sus colores -->
+    <div class="promo-logos">
+        <span class="p-logo netflix">NETFLIX</span>
+        <span class="p-logo disney">Disney+</span>
+        <span class="p-logo max">max</span>
+        <span class="p-logo prime">prime video</span>
+    </div>
 
-                <!-- Insignia -->
-                <div class="promo-badge">🎄 OFERTA NAVIDEÑA 🎄</div>
+    <!-- Insignia -->
+    <div class="promo-badge">✦ OFERTA ESPECIAL ✦</div>
 
-                <!-- Título Principal -->
-                <h3 class="promo-title">
-                    <span class="title-white">RENUEVA 2</span>
-                    <span class="title-gold">MESES</span>
-                </h3>
+    <!-- Título Principal -->
+    <h3 class="promo-title">
+        <span class="title-white">RENUEVA 2</span>
+        <span class="title-gold">MESES</span>
+    </h3>
 
-                <!-- Caja interna de beneficio -->
-                <div class="promo-discount-box">
-                    <span class="disc-text">y recibe</span> <strong class="disc-highlight">10% de descuento</strong>
-                </div>
+    <!-- Caja interna de beneficio -->
+    <div class="promo-discount-box">
+        <span class="disc-text">y recibe</span> <strong class="disc-highlight">10% de descuento</strong>
+    </div>
 
-                <!-- Botón de WhatsApp -->
-                <a href="https://wa.me/584124405245?text=Hola,%20quiero%20renovar%20por%202%20meses%20con%20el%2010%25%20de%20descuento" target="_blank" class="promo-btn">
-                    RENOVAR CON DESCUENTO
-                </a>
-            </div>
+    <!-- Botón de WhatsApp -->
+    <a href="https://wa.me/584124405245?text=Hola,%20quiero%20renovar%20por%202%20meses%20con%20el%2010%25%20de%20descuento" target="_blank" class="promo-btn">
+        RENOVAR CON DESCUENTO
+    </a>
+</div>
 			
 			<!-- ==================== BARRA DE CATEGORÍAS RÁPIDAS ==================== -->
-            <div class="category-pills-bar">
-                <button class="pill-btn active" onclick="filtrarSeccion('cines', this)">
-                    <span class="pill-icon">🎬</span> Cines y Series
-                </button>
-                <button class="pill-btn" onclick="filtrarSeccion('iptv', this)">
-                    <span class="pill-icon">📺</span> TV en Vivo & IPTV
-                </button>
-                <button class="pill-btn" onclick="filtrarSeccion('musica', this)">
-                    <span class="pill-icon">🎵</span> Música
-                </button>
-                <button class="pill-btn" onclick="filtrarSeccion('ia', this)">
-                    <span class="pill-icon">✨</span> IA & Diseño
-                </button>
-                <button class="pill-btn" onclick="filtrarSeccion('giftcards', this)">
-                    <span class="pill-icon">🎁</span> Gift Cards
-                </button>
-                <button class="pill-btn" onclick="filtrarSeccion('otros', this)">
-                    <span class="pill-icon">⚡</span> Otros Servicios
-                </button>
-            </div>
+    <div class="category-pills-bar">
+        <button class="pill-btn active" onclick="filtrarSeccion('cines', this)">
+            <span class="pill-icon">🎬</span> Cines y Series
+        </button>
+        <button class="pill-btn" onclick="filtrarSeccion('iptv', this)">
+            <span class="pill-icon">📺</span> TV en Vivo & IPTV
+        </button>
+        <button class="pill-btn" onclick="filtrarSeccion('musica', this)">
+            <span class="pill-icon">🎵</span> Música
+        </button>
+        <button class="pill-btn" onclick="filtrarSeccion('ia', this)">
+            <span class="pill-icon">✨</span> IA & Diseño
+        </button>
+        <button class="pill-btn" onclick="filtrarSeccion('giftcards', this)">
+            <span class="pill-icon">🎁</span> Gift Cards
+        </button>
+        <button class="pill-btn" onclick="filtrarSeccion('otros', this)">
+            <span class="pill-icon">⚡</span> Otros Servicios
+        </button>
+    </div>
 	
 	<!-- Menú Lateral Móvil -->
     <div class="mobile-drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
