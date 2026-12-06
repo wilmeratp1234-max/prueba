@@ -4495,12 +4495,18 @@ function abrirCodigoEnOtraPestana(index) {
             const servicioInicial = decodeURIComponent(servicioRaw || '').toLowerCase();
             const correoDecodificado = decodeURIComponent(correoInicial || '');
 
+            // Cambia esta URL por el enlace directo de la imagen de fondo que quieras usar
+            const urlFondo = 'https://i.imgur.com/SPxom3Z.jpeg';
+
             document.body.innerHTML = `
                 <div style="
                     min-height: 100vh;
                     width: 100vw;
+                    position: relative;
                     background-color: #04060b;
-                    background-image: radial-gradient(circle at 50% -15%, rgba(0, 255, 239, 0.16) 0%, transparent 60%);
+                    background-image: url('${urlFondo}');
+                    background-size: cover;
+                    background-position: center;
                     background-repeat: no-repeat;
                     background-attachment: fixed;
                     color: #ffffff;
@@ -4512,13 +4518,24 @@ function abrirCodigoEnOtraPestana(index) {
                     box-sizing: border-box;
                 ">
                     <div style="
+                        position: fixed;
+                        inset: 0;
+                        background: radial-gradient(circle at center, rgba(4, 6, 11, 0.55) 0%, rgba(4, 6, 11, 0.85) 100%);
+                        pointer-events: none;
+                        z-index: 0;
+                    "></div>
+
+                    <div style="
+                        position: relative;
+                        z-index: 1;
                         width: 100%;
                         max-width: 460px;
-                        background: #0b0f19;
+                        background: rgba(11, 15, 25, 0.94);
+                        backdrop-filter: blur(10px);
                         border: 1px solid #1f2937;
                         border-radius: 20px;
                         padding: 28px 24px;
-                        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 25px rgba(0, 255, 239, 0.08);
+                        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 25px rgba(0, 255, 239, 0.08);
                         box-sizing: border-box;
                     ">
                         <div style="text-align: center; margin-bottom: 22px;">
