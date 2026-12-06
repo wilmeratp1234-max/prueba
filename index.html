@@ -1883,6 +1883,63 @@
                 </div>
             </div>
 			
+			<!-- ==================== PANTALLA INDEPENDIENTE DE CÓDIGOS (NUEVA PESTAÑA) ==================== -->
+<div id="pantalla-codigos-tab" style="display: none; min-height: 100vh; width: 100%; position: relative; overflow: hidden; padding: 36px 16px; justify-content: center; align-items: center; background: radial-gradient(circle at 50% 25%, rgba(0, 255, 239, 0.14) 0%, rgba(4, 6, 11, 0.96) 68%), url('https://i.imgur.com/SPxom3Z.jpeg') center/cover no-repeat fixed;">
+    <div style="position: fixed; inset: 0; backdrop-filter: blur(8px) brightness(0.42); background: rgba(4, 6, 11, 0.55); pointer-events: none; z-index: 0;"></div>
+
+    <div style="position: relative; z-index: 1; width: 100%; max-width: 440px; background: rgba(11, 15, 25, 0.95); border: 1px solid rgba(0, 255, 239, 0.28); border-radius: 20px; padding: 28px 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 28px rgba(0, 255, 239, 0.12);">
+        <div style="text-align: center; margin-bottom: 22px;">
+            <div style="width: 56px; height: 56px; margin: 0 auto 12px auto; border-radius: 16px; background: #0e1320; border: 1px solid #00FFEF; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.4rem; color: #00FFEF; box-shadow: 0 0 18px rgba(0, 255, 239, 0.25);">
+                S
+            </div>
+            <h1 style="font-size: 1.45rem; font-weight: 900; color: #ffffff; margin-bottom: 4px;">
+                Streamix <span style="color: #00FFEF;">digital service</span>
+            </h1>
+            <p style="font-size: 0.84rem; color: #9ca3af;">
+                Consulta de códigos de verificación al instante
+            </p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 15px;">
+            <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px;">
+                    <label for="tab-cod-plataforma" style="font-size: 0.8rem; font-weight: 700; color: #e5e7eb;">Selecciona la plataforma</label>
+                    <span style="font-size: 0.72rem; color: #9ca3af;">Obligatorio</span>
+                </div>
+                <select id="tab-cod-plataforma" style="width: 100%; background: #070a12; border: 1px solid #1f2937; border-radius: 10px; padding: 12px 14px; color: #ffffff; font-size: 0.92rem; outline: none; cursor: pointer;">
+                    <option value="">Selecciona una plataforma</option>
+                    <option value="netflix">Netflix</option>
+                    <option value="disney">Disney+</option>
+                    <option value="prime">Prime Video</option>
+                    <option value="max">HBO Max</option>
+                    <option value="crunchyroll">Crunchyroll</option>
+                    <option value="otro">Otro servicio</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="tab-cod-correo" style="display: block; font-size: 0.8rem; font-weight: 700; color: #e5e7eb; margin-bottom: 7px;">Correo</label>
+                <input type="email" id="tab-cod-correo" placeholder="usuario@dominio.com" style="width: 100%; background: #070a12; border: 1px solid #1f2937; border-radius: 10px; padding: 12px 14px; color: #ffffff; font-size: 0.92rem; outline: none;">
+            </div>
+
+            <div>
+                <label for="tab-cod-acceso" style="display: block; font-size: 0.8rem; font-weight: 700; color: #e5e7eb; margin-bottom: 7px;">Codigo de acceso</label>
+                <input type="text" id="tab-cod-acceso" placeholder="0 0 0 0 0" maxlength="12" style="width: 100%; background: #070a12; border: 1px solid #1f2937; border-radius: 10px; padding: 13px 14px; color: #ffffff; font-size: 0.95rem; font-weight: 800; text-align: center; letter-spacing: 5px; outline: none;">
+            </div>
+
+            <button type="button" onclick="consultarCodigoEnPestana()" style="width: 100%; background: #00FFEF; border: none; border-radius: 10px; padding: 13px; color: #050811; font-weight: 900; font-size: 0.95rem; cursor: pointer; box-shadow: 0 4px 18px rgba(0, 255, 239, 0.3); margin-top: 2px;">
+                Ingresar
+            </button>
+
+            <div id="tab-cod-resultado" style="display: none; background: #070a12; border: 1px solid #1f2937; border-radius: 12px; padding: 15px; text-align: center;"></div>
+
+            <p style="text-align: center; font-size: 0.74rem; color: #6b7280; line-height: 1.45; margin-top: 2px;">
+                Solo pueden ingresar correos activos registrados por este administrador.
+            </p>
+        </div>
+    </div>
+</div>
+			
 			<!-- ==================== TARJETA DORADA CON COLORES OFICIALES ==================== -->
 <div class="promo-card-gold">
     <!-- Fila de logotipos con sus colores -->
@@ -4479,64 +4536,6 @@ function abrirDetalleVideojuego(idJuego) {
     `;
 }
 
-<!-- ==================== PANTALLA INDEPENDIENTE DE CÓDIGOS (NUEVA PESTAÑA) ==================== -->
-<div id="pantalla-codigos-tab" style="display: none; min-height: 100vh; width: 100%; position: relative; overflow: hidden; padding: 36px 16px; justify-content: center; align-items: center; background: radial-gradient(circle at 50% 25%, rgba(0, 255, 239, 0.14) 0%, rgba(4, 6, 11, 0.96) 68%), url('https://i.imgur.com/SPxom3Z.jpeg') center/cover no-repeat fixed;">
-    <div style="position: fixed; inset: 0; backdrop-filter: blur(8px) brightness(0.42); background: rgba(4, 6, 11, 0.55); pointer-events: none; z-index: 0;"></div>
-
-    <div style="position: relative; z-index: 1; width: 100%; max-width: 440px; background: rgba(11, 15, 25, 0.95); border: 1px solid rgba(0, 255, 239, 0.28); border-radius: 20px; padding: 28px 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 28px rgba(0, 255, 239, 0.12);">
-        <div style="text-align: center; margin-bottom: 22px;">
-            <div style="width: 56px; height: 56px; margin: 0 auto 12px auto; border-radius: 16px; background: #0e1320; border: 1px solid #00FFEF; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.4rem; color: #00FFEF; box-shadow: 0 0 18px rgba(0, 255, 239, 0.25);">
-                S
-            </div>
-            <h1 style="font-size: 1.45rem; font-weight: 900; color: #ffffff; margin-bottom: 4px;">
-                Streamix <span style="color: #00FFEF;">digital service</span>
-            </h1>
-            <p style="font-size: 0.84rem; color: #9ca3af;">
-                Consulta de códigos de verificación al instante
-            </p>
-        </div>
-
-        <div style="display: flex; flex-direction: column; gap: 15px;">
-            <div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px;">
-                    <label for="tab-cod-plataforma" style="font-size: 0.8rem; font-weight: 700; color: #e5e7eb;">Selecciona la plataforma</label>
-                    <span style="font-size: 0.72rem; color: #9ca3af;">Obligatorio</span>
-                </div>
-                <select id="tab-cod-plataforma" style="width: 100%; background: #070a12; border: 1px solid #1f2937; border-radius: 10px; padding: 12px 14px; color: #ffffff; font-size: 0.92rem; outline: none; cursor: pointer;">
-                    <option value="">Selecciona una plataforma</option>
-                    <option value="netflix">Netflix</option>
-                    <option value="disney">Disney+</option>
-                    <option value="prime">Prime Video</option>
-                    <option value="max">HBO Max</option>
-                    <option value="crunchyroll">Crunchyroll</option>
-                    <option value="otro">Otro servicio</option>
-                </select>
-            </div>
-
-            <div>
-                <label for="tab-cod-correo" style="display: block; font-size: 0.8rem; font-weight: 700; color: #e5e7eb; margin-bottom: 7px;">Correo</label>
-                <input type="email" id="tab-cod-correo" placeholder="usuario@dominio.com" style="width: 100%; background: #070a12; border: 1px solid #1f2937; border-radius: 10px; padding: 12px 14px; color: #ffffff; font-size: 0.92rem; outline: none;">
-            </div>
-
-            <div>
-                <label for="tab-cod-acceso" style="display: block; font-size: 0.8rem; font-weight: 700; color: #e5e7eb; margin-bottom: 7px;">Codigo de acceso</label>
-                <input type="text" id="tab-cod-acceso" placeholder="0 0 0 0 0" maxlength="12" style="width: 100%; background: #070a12; border: 1px solid #1f2937; border-radius: 10px; padding: 13px 14px; color: #ffffff; font-size: 0.95rem; font-weight: 800; text-align: center; letter-spacing: 5px; outline: none;">
-            </div>
-
-            <button type="button" onclick="consultarCodigoEnPestana()" style="width: 100%; background: #00FFEF; border: none; border-radius: 10px; padding: 13px; color: #050811; font-weight: 900; font-size: 0.95rem; cursor: pointer; box-shadow: 0 4px 18px rgba(0, 255, 239, 0.3); margin-top: 2px;">
-                Ingresar
-            </button>
-
-            <div id="tab-cod-resultado" style="display: none; background: #070a12; border: 1px solid #1f2937; border-radius: 12px; padding: 15px; text-align: center;"></div>
-
-            <p style="text-align: center; font-size: 0.74rem; color: #6b7280; line-height: 1.45; margin-top: 2px;">
-                Solo pueden ingresar correos activos registrados por este administrador.
-            </p>
-        </div>
-    </div>
-</div>
-
-<script>
 function abrirPestanaCodigo(index) {
     const item = window.cuentasEncontradasCache[index];
     if (!item) return;
