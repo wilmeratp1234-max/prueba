@@ -4491,25 +4491,79 @@ function abrirCodigoEnOtraPestana(index) {
             window.open(urlDestino, '_blank', 'noopener,noreferrer');
         }
 
-        function renderizarVistaCodigoIndependiente(correoInicial = '', servicioRaw = '') {
+       function renderizarVistaCodigoIndependiente(correoInicial = '', servicioRaw = '') {
             const servicioInicial = decodeURIComponent(servicioRaw || '').toLowerCase();
             const correoDecodificado = decodeURIComponent(correoInicial || '');
 
             document.body.innerHTML = `
-                <div style="min-height: 100vh; background: #04060b; color: #ffffff; display: flex; align-items: center; justify-content: center; padding: 20px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
-                    <div style="width: 100%; max-width: 480px; background: #0b0f19; border: 1px solid #1f2937; border-radius: 18px; padding: 24px; box-shadow: 0 15px 40px rgba(0,0,0,0.6);">
-                        <div style="text-align: center; margin-bottom: 18px;">
-                            <div style="font-size: 1.35rem; font-weight: 900; color: #ffffff;">STREAMIX <span style="color:#00FFEF;">CÓDIGOS</span></div>
-                            <div style="font-size: 0.8rem; color: #9ca3af; margin-top: 2px;">Consulta de código de acceso / verificación</div>
+                <div style="
+                    min-height: 100vh;
+                    width: 100vw;
+                    background-color: #04060b;
+                    background-image: radial-gradient(circle at 50% -15%, rgba(0, 255, 239, 0.16) 0%, transparent 60%);
+                    background-repeat: no-repeat;
+                    background-attachment: fixed;
+                    color: #ffffff;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 24px 16px;
+                    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                    box-sizing: border-box;
+                ">
+                    <div style="
+                        width: 100%;
+                        max-width: 460px;
+                        background: #0b0f19;
+                        border: 1px solid #1f2937;
+                        border-radius: 20px;
+                        padding: 28px 24px;
+                        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 25px rgba(0, 255, 239, 0.08);
+                        box-sizing: border-box;
+                    ">
+                        <div style="text-align: center; margin-bottom: 22px;">
+                            <div style="
+                                width: 64px;
+                                height: 64px;
+                                margin: 0 auto 14px auto;
+                                border-radius: 16px;
+                                background: #070a12;
+                                border: 1px solid rgba(0, 255, 239, 0.35);
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                overflow: hidden;
+                                box-shadow: 0 0 18px rgba(0, 255, 239, 0.16);
+                            ">
+                                <img src="./favicon.png?v=2" alt="Streamix Logo" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+
+                            <div style="font-size: 1.5rem; font-weight: 900; color: #ffffff; letter-spacing: 0.4px; line-height: 1.2;">
+                                Streamix <span style="color: #00FFEF;">Códigos</span>
+                            </div>
+                            <div style="font-size: 0.84rem; color: #9ca3af; margin-top: 5px;">
+                                Servicios digitales y consulta de códigos
+                            </div>
                         </div>
 
-                        <div style="display: flex; flex-direction: column; gap: 14px;">
+                        <div style="display: flex; flex-direction: column; gap: 15px;">
                             <div>
-                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                                    <label class="distri-input-label" style="margin-bottom: 0;">SELECCIONA LA PLATAFORMA</label>
-                                    <span style="font-size: 0.68rem; color: #00FFEF; font-weight: 700;">Obligatorio</span>
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px;">
+                                    <label style="font-size: 0.78rem; font-weight: 700; color: #e5e7eb;">Selecciona la plataforma</label>
+                                    <span style="font-size: 0.7rem; color: #6b7280; font-weight: 600;">Obligatorio</span>
                                 </div>
-                                <select id="cod-plataforma-select" class="distri-input-code" style="margin-bottom: 0; padding: 12px 14px; cursor: pointer;">
+                                <select id="cod-plataforma-select" style="
+                                    width: 100%;
+                                    background: #070a12;
+                                    border: 1px solid #1f2937;
+                                    border-radius: 10px;
+                                    padding: 12px 14px;
+                                    color: #ffffff;
+                                    font-size: 0.92rem;
+                                    outline: none;
+                                    cursor: pointer;
+                                    box-sizing: border-box;
+                                ">
                                     <option value="">Selecciona una plataforma</option>
                                     <option value="netflix" ${servicioInicial.includes('netflix') ? 'selected' : ''}>Netflix</option>
                                     <option value="disney" ${servicioInicial.includes('disney') ? 'selected' : ''}>Disney+</option>
@@ -4521,21 +4575,56 @@ function abrirCodigoEnOtraPestana(index) {
                             </div>
 
                             <div>
-                                <label class="distri-input-label">CORREO</label>
-                                <input type="email" id="cod-correo-input" class="distri-input-code" value="${correoDecodificado}" placeholder="usuario@dominio.com" style="margin-bottom: 0; padding: 12px 14px;">
+                                <label style="display: block; font-size: 0.78rem; font-weight: 700; color: #e5e7eb; margin-bottom: 7px;">Correo</label>
+                                <input type="email" id="cod-correo-input" value="${correoDecodificado}" placeholder="usuario@dominio.com" style="
+                                    width: 100%;
+                                    background: #070a12;
+                                    border: 1px solid #1f2937;
+                                    border-radius: 10px;
+                                    padding: 12px 14px;
+                                    color: #ffffff;
+                                    font-size: 0.92rem;
+                                    outline: none;
+                                    box-sizing: border-box;
+                                ">
                             </div>
 
                             <div>
-                                <label class="distri-input-label">CÓDIGO DE ACCESO</label>
-                                <input type="text" id="cod-acceso-input" class="distri-input-code" placeholder="0 0 0 0 0" maxlength="12" style="margin-bottom: 0; padding: 13px 14px; text-align: center; font-weight: 800; letter-spacing: 4px;">
+                                <label style="display: block; font-size: 0.78rem; font-weight: 700; color: #e5e7eb; margin-bottom: 7px;">Código de acceso</label>
+                                <input type="text" id="cod-acceso-input" placeholder="0 0 0 0 0" maxlength="12" style="
+                                    width: 100%;
+                                    background: #070a12;
+                                    border: 1px solid #1f2937;
+                                    border-radius: 10px;
+                                    padding: 12px 14px;
+                                    color: #ffffff;
+                                    font-size: 0.95rem;
+                                    font-weight: 700;
+                                    text-align: center;
+                                    letter-spacing: 4px;
+                                    outline: none;
+                                    box-sizing: border-box;
+                                ">
                             </div>
 
-                            <button type="button" class="btn-distri-verify" onclick="consultarCodigoConAcceso()" style="padding: 14px;">
-                                INGRESAR
+                            <button type="button" onclick="consultarCodigoConAcceso()" style="
+                                width: 100%;
+                                background: #00FFEF;
+                                color: #04060b;
+                                border: none;
+                                border-radius: 10px;
+                                padding: 13px 16px;
+                                font-size: 0.92rem;
+                                font-weight: 800;
+                                cursor: pointer;
+                                margin-top: 4px;
+                                box-shadow: 0 4px 18px rgba(0, 255, 239, 0.3);
+                            ">
+                                Ingresar
                             </button>
 
-                            <div style="text-align: center; font-size: 0.72rem; color: #6b7280; line-height: 1.4;">
-                                Solo pueden consultar correos activos con tu código de acceso autorizado.
+                            <div style="text-align: center; font-size: 0.73rem; color: #6b7280; line-height: 1.45; margin-top: 2px;">
+                                Solo pueden ingresar correos activos registrados por este administrador.
                             </div>
 
                             <div id="codigo-resultado-box" style="display: none; background: #070a12; border: 1px solid #1f2937; border-radius: 12px; padding: 16px; text-align: center; margin-top: 4px;"></div>
