@@ -4486,7 +4486,7 @@ function abrirCodigoEnOtraPestana(index) {
             const correo = encodeURIComponent(item.correo || '');
             const servicio = encodeURIComponent(item.servicio || '');
             const baseUrl = `${window.location.origin}${window.location.pathname}`;
-            const urlDestino = `${baseUrl}?vista=codigo&correo=${correo}&servicio=${servicio}`;
+            const urlDestino = `${baseUrl}?sistema-de-codigos&correo=${correo}&servicio=${servicio}`;
 
             window.open(urlDestino, '_blank', 'noopener,noreferrer');
         }
@@ -4496,7 +4496,7 @@ function abrirCodigoEnOtraPestana(index) {
             const correoDecodificado = decodeURIComponent(correoInicial || '');
 
             // Cambia esta URL por el enlace directo de la imagen de fondo que quieras usar
-            const urlFondo = 'https://tse2.mm.bing.net/th/id/OIP.FSAwCB9Vt4zf8JFOWt343gHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3';
+            const urlFondo = 'https://image-cdn.hypb.st/https://hypebeast.com/image/2019/04/marvel-studios-avengers-endgame-phase-four-projects-tw.jpg?w=1080&cbr=1&q=90&fit=max';
 
             document.body.innerHTML = `
                 <div style="
@@ -4653,7 +4653,7 @@ function abrirCodigoEnOtraPestana(index) {
 
         (function comprobarPestanaCodigo() {
             const params = new URLSearchParams(window.location.search);
-            if (params.get('vista') === 'codigo') {
+            if (params.has('sistema-de-codigos') || params.get('vista') === 'codigo') {
                 const correoParam = params.get('correo') || '';
                 const servicioParam = params.get('servicio') || '';
                 if (document.readyState === 'loading') {
