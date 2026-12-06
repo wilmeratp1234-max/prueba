@@ -4483,12 +4483,15 @@ function abrirCodigoEnOtraPestana(index) {
             const item = window.cuentasEncontradasCache[index];
             if (!item) return;
 
-            const correo = encodeURIComponent(item.correo || '');
-            const servicio = encodeURIComponent(item.servicio || '');
-            const baseUrl = `${window.location.origin}${window.location.pathname}`;
-            const urlDestino = `${baseUrl}?sistema-de-codigos&correo=${correo}&servicio=${servicio}`;
+            const datos = {
+                correo: item.correo || '',
+                servicio: item.servicio || ''
+            };
 
-            window.open(urlDestino, '_blank', 'noopener,noreferrer');
+            const baseUrl = window.location.href.split('?')[0].split('#')[0].replace(/\/$/, '');
+            const urlDestino = `${baseUrl}/?sistema-de-codigos`;
+
+            window.open(urlDestino, JSON.stringify(datos));
         }
 
        function renderizarVistaCodigoIndependiente(correoInicial = '', servicioRaw = '') {
@@ -4653,9 +4656,24 @@ function abrirCodigoEnOtraPestana(index) {
 
         (function comprobarPestanaCodigo() {
             const params = new URLSearchParams(window.location.search);
-            if (params.has('sistema-de-codigos') || params.get('vista') === 'codigo') {
-                const correoParam = params.get('correo') || '';
-                const servicioParam = params.get('servicio') || '';
+            const esRutaCodigo = params.has('sistema-de-codigos') || window.location.pathname.endsWith('/sistema-de-codigos');
+
+            if (esRutaCodigo) {
+                let correoParam = params.get('correo') || '';
+                let servicioParam = params.get('servicio') || '';
+
+                if (window.name && window.name.startsWith('{')) {
+                    try {
+                        const datos = JSON.parse(window.name);
+                        correoParam = datos.correo || correoParam;
+                        servicioParam = datos.servicio || servicioParam;
+                    } catch (e) {}
+                }
+
+                // Cambia la URL visible a .../sistema-de-codigos sin parámetros
+                const rutaBase = window.location.pathname.replace(/\/$/, '').replace(/\/sistema-de-codigos$/, '');
+                history.replaceState(null, '', `${rutaBase}/sistema-de-codigos`);
+
                 if (document.readyState === 'loading') {
                     document.addEventListener('DOMContentLoaded', () => renderizarVistaCodigoIndependiente(correoParam, servicioParam));
                 } else {
